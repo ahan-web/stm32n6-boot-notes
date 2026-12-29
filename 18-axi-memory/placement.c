@@ -54,7 +54,7 @@ static enum verdict inspect(struct use input, struct use next, bool bridge)
 int main(void)
 {
     const struct use generated = {AXISRAM5, {0, 4}, {1, 5}};
-    const struct use staging = {AXISRAM1, {4, 7}, {2, 4}};
+    const struct use staging = {AXISRAM1, {4, 7}, {2, 6}};
     const struct {
         const char *label;
         struct use next;
