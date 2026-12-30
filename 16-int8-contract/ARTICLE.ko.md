@@ -70,4 +70,4 @@ STM32N6의 INT8 배포 경로를 살펴보면서 신경망에서 쓸 수 있는 
 
 그래서 저는 네 바이트부터 시작하는 편을 좋아합니다. 어떻게 계산하는지, 불일치가 무엇을 뜻하는지, 일치한 뒤에도 정확히 어떤 질문이 남는지 압니다. 다음에 누군가 추론에 성공한 모습을 보여 주면 입력 비교 결과와 독립 평가 결과를 따로 물어볼 수 있습니다. 두 결과 모두 유용하고 각각 뒷받침할 근거가 필요합니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/16-int8-contract
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/16-int8-contract

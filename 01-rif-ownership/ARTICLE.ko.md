@@ -90,4 +90,4 @@ FSBL이 엔진을 설정하고 SSBL이 메일박스를 설정하는 방법도 �
 
 공개한 STM32N6 예제에는 설계 결정 기록과 호스트 빌드 명령이 있습니다. 메인 함수에서 설정 함수를 딱 한 번 호출하는 곳부터 시작해 메일박스 규칙이 빠진 사례가 요청 제출 검사를 어떻게 거치는지 따라가 보세요. 자동 재시도가 무엇을 가릴 수 있는지 그 지점에서 정확히 볼 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/01-rif-ownership
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/01-rif-ownership

@@ -68,4 +68,4 @@ There is a small test I would add before calling that reporting path finished. S
 
 The little grid program concentrates on the reader. It has no flash driver and makes no claim about interrupted programming or write throughput. Its contribution is that I can change one byte and predict both the configuration the caller will receive and the explanation that should accompany it. That is the part I want settled before I start investigating why a real setting disappeared.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/10-config-reader
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/10-config-reader

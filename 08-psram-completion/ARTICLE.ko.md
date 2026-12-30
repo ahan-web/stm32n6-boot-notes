@@ -68,4 +68,4 @@
 
 원래 복사 메시지에 한 줄만 추가할 수 있다면 이후 완료를 확인한 작업의 식별자를 적을 자리를 남겨 두겠습니다. 첫 번째 비교가 성공하면 여전히 반가울 겁니다. 두 번째 줄까지 채워진다면 가중치를 사용하는 쪽에서 응답을 보내는 데까지 경로를 따라갔다는 사실을 알 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/08-psram-completion
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/08-psram-completion

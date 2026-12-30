@@ -78,4 +78,4 @@ Finally the application reports the release that was offered. Given the assumpti
 
 That is the part I would add to a test plan first. Save the offer before the download begins, keep the loader result beside it and leave a space for the application that comes back. The example below shows what I would write in that space when the most interesting message of the update never arrives.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/06-halow-ota
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/06-halow-ota

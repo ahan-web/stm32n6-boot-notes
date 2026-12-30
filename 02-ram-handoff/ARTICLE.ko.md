@@ -70,4 +70,4 @@ SSBL은 애플리케이션을 읽은 뒤 적재한 이미지에서 두 값을 �
 
 로더 메시지도 남겨 두겠습니다. 구간 양쪽에 표시를 해 두면 별다른 출력이 없는 실행에서도 근거를 바탕으로 어디까지 확인했는지 설명할 수 있습니다. 아래 공개 예제에서는 양쪽 중 어느 하나를 빼고 진단이 어떻게 달라지는지 볼 수 있습니다. 마지막 시험부터 살펴보면서 실제 배포하는 애플리케이션에서는 어떤 동작을 관찰할 수 있을지 생각해 보시길 권합니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/02-ram-handoff
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/02-ram-handoff

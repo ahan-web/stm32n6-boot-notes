@@ -72,4 +72,4 @@
 
 조사의 출발점이었던 서버 수신 메시지도 여전히 보고서에 들어갈 만합니다. 그 옆에 전송 방향을 적고 반대 방향의 수신 결과를 따로 대조할 자리도 남겨 두겠습니다. 주소 임대, 소켓 연결, 서버에 도착한 메시지, 애플리케이션이 정확히 받은 바이너리 표본은 각각 다음 단계로 넘어갈 서로 다른 근거가 됩니다. 아래 호스트 프로그램으로 연습할 수 있는 것은 그중 마지막 항목입니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/05-halow-receive
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/05-halow-receive

@@ -72,4 +72,4 @@ I would keep an eye on the cost of the selected design too. Giving the interrupt
 
 The server message that started this investigation still belongs in my report. I would put the direction beside it and leave space for a separate incoming comparison. A lease, a socket, a message at the server and a correct binary sample in the application each give me a different reason to move on. The last of those is the one I can practice with the host program below.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/05-halow-receive
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/05-halow-receive

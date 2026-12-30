@@ -70,4 +70,4 @@
 
 결과 옆의 숫자 두 개가 마음에 드는 이유는 판단이 어긋난 지점을 금방 구체적으로 짚을 수 있어서입니다. 규칙의 판단을 바꾼 측정값과 분류기 판정의 근거가 된 이전 윈도우를 가리킬 수 있습니다. 두 번째 숫자가 아직 없다면 애플리케이션이 지금까지 무엇을 관측할 수 있었는지도 정확히 말할 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/12-window-fusion
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/12-window-fusion

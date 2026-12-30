@@ -68,4 +68,4 @@ The host program exercises the mapping, the receipt checks and the duplicated ap
 
 If I come back to those two identical rows, I would like to be able to find their capture history and their delivery history separately. Then I can ask whether two observations were made or one observation took two trips. That answer is worth preserving before I start cleaning up the data.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/15-batch-time
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/15-batch-time

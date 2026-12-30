@@ -108,4 +108,4 @@ https://docs.kernel.org/mm/page_tables.html
 
 This C example catches a stale NOR reference even when both copies contain exactly the same bytes.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/20-no-cpu-mmu/weights.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/20-no-cpu-mmu/weights.c

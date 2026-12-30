@@ -68,4 +68,4 @@ USB 장치가 나타났다가 사라지는 모습을 보는 것은 유용할 수
 
 지금도 이른 시점의 시작 메시지를 좋아합니다. 다만 이제는 좀 더 제한된 역할을 맡깁니다. 특정 시도에서 특정 지점까지 도달했고 메시지를 내보낼 만큼 필요한 기능이 동작했다는 사실을 알려 줍니다. 그 한 줄이 없으면 가장 먼저 그 메시지가 나왔어야 할 시도의 경계부터 찾습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/09-boot-evidence
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/09-boot-evidence

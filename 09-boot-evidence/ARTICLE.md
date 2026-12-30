@@ -68,4 +68,4 @@ For a suspected startup race I would change one handoff condition at a time and 
 
 I still like an early startup message. I just give it a more modest job now. It tells me that a particular attempt reached a particular place with enough working infrastructure to speak. When that line is missing, the first thing I reach for is the boundary of the attempt that should have produced it.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/09-boot-evidence
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/09-boot-evidence

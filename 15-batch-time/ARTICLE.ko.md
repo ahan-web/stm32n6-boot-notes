@@ -68,4 +68,4 @@ STM32N6의 로컬 틱 카운터에서 시작해 TCP로 배치를 전송하기까
 
 처음의 똑같은 두 행으로 돌아가면 수집 이력과 전달 이력을 따로 찾아볼 수 있었으면 합니다. 그러면 관측이 두 번 이뤄졌는지, 한 번 관측한 값이 두 번 전송됐는지 물을 수 있습니다. 데이터 정리를 시작하기 전에 그 답을 보존할 가치가 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/15-batch-time
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/15-batch-time

@@ -72,4 +72,4 @@ USB 인터페이스를 선택한 뒤에도 로더에 남은 일은 구체적입�
 
 이제 예전 YMODEM 플래그를 다시 보면 어떤 단서로 활용할지 분명합니다. 전송에 참여하는 양쪽을 모두 살펴봐야 한다는 점을 떠올리게 해 줍니다. 호스트 절차를 보면 무엇을 보내려는지 알 수 있습니다. 시작 경로를 보면 누가 받을 수 있는지 알 수 있습니다. 리셋 이후까지 따라가면 비로소 언제 설치 완료를 입증할 근거를 요구할 수 있는지 알 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/03-usb-dfu
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/03-usb-dfu

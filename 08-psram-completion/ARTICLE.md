@@ -68,4 +68,4 @@ I would measure the cost of the initial copy separately from repeated inference,
 
 If I could add just one line to the original copy message, I would leave space for the identity of the job whose completion was observed afterwards. Seeing the first comparison succeed would still be encouraging. Seeing that second line filled in would tell me that I had followed the weights all the way to a consumer that could answer.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/08-psram-completion
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/08-psram-completion

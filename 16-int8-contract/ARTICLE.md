@@ -70,4 +70,4 @@ The companion C program stops at the input. It compares the hand calculations, c
 
 That is why I like starting with four bytes. I know how to calculate them, I know what a disagreement would mean and I know exactly which question remains when they match. The next time someone shows me a successful inference, I can ask about the input comparison and the independent evaluation as two useful results, each with its own evidence.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/16-int8-contract
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/16-int8-contract

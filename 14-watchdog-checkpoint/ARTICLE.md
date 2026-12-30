@@ -70,4 +70,4 @@ There is no elapsed time in my host program. It gives me no measurement of a wat
 
 What I would like to read on the next boot is a short account with a precise ending. The reset indication was observed. A record from the preceding run passed the checks. The last milestone it contained was the completion of a sample. I can start investigating from there without having to undo a guess about which instruction was executing when progress stopped.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/14-watchdog-checkpoint
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/14-watchdog-checkpoint

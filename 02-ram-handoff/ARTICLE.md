@@ -70,4 +70,4 @@ For a new test I would pick an application action enabled in the exact build, de
 
 I would keep the loader message too. With both ends of the interval marked, I can describe how far the evidence extends even on a quiet run. The public example below lets you take away either end and see how the diagnosis changes. I suggest starting with the last trial and asking what observation you could actually collect from the application you ship.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/02-ram-handoff
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/02-ram-handoff

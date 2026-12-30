@@ -98,8 +98,8 @@ XIP를 유지하면서 쓰기 루틴만 RAM에 두는 방안도 검토했습니�
 
 아래의 작은 판독 예제는 그 시험의 마지막 부분을 다룹니다. 레코드의 바이트를 확보한 뒤 그 내용을 받아들일지 결정하는 과정입니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/10-config-reader
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/10-config-reader
 
 이 C 예제에서는 추론 후에 준비 완료 플래그만 지우면 왜 다음 저장이 여전히 막히는지 확인할 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/17-xip-load-and-run/save.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/17-xip-load-and-run/save.c

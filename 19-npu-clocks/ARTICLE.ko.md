@@ -88,4 +88,4 @@ Sleep에 따라 실패 여부가 달라지면 다음 단계에서는 실제 적�
 
 이 C 예제는 가속기가 작업을 끝내고 인터럽트 핸들러까지 실행된 뒤에도 스레드가 어떻게 계속 블록된 채 남을 수 있는지 보여 줍니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/19-npu-clocks/completion.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/19-npu-clocks/completion.c

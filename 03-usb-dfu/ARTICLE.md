@@ -72,4 +72,4 @@ I stop the program there. The last result means the application was applied in t
 
 When I return to the old YMODEM flag now, I have a specific use for it. It is a reminder to look for both participants in a transfer. The host procedure tells me what it offers. The startup path tells me who can accept it. Following the reset tells me when I can finally ask for evidence that the installation finished.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/03-usb-dfu
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/03-usb-dfu

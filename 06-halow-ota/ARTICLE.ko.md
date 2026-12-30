@@ -78,4 +78,4 @@ C 예제의 마지막 시험들은 모두 복사에 성공한 동일한 상태�
 
 시험 계획에 가장 먼저 추가하고 싶은 부분이 여기입니다. 다운로드를 시작하기 전에 제시한 릴리스 정보를 저장하고 그 옆에 로더의 처리 결과를 남긴 뒤 다시 접속할 애플리케이션의 보고를 적을 자리도 비워 둡니다. 아래 예제는 업데이트 과정에서 가장 기다리던 메시지가 끝내 오지 않을 때 그 자리에 무엇을 적을지 보여 줍니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/06-halow-ota
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/06-halow-ota

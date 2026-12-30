@@ -68,4 +68,4 @@ The little program stops at the count and value. I can run it without a transcei
 
 The question I began with still makes a useful review exercise. I would hand someone the late reply and ask them to point to the request that makes it eligible for a particular history. If that request cannot be identified, I would like to see two unchanged slots and a reason for passing up the sample. The next stage of the system will have a much easier time explaining the gap than explaining a reading borrowed from its neighbor.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/11-bus-discovery
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/11-bus-discovery

@@ -70,4 +70,4 @@ C 프로그램에서는 정상 재시작, 기록 누락, 손상된 기록, 이�
 
 다음 부팅에서 제가 읽고 싶은 것은 어디까지 확인했는지가 분명한 짧은 보고입니다. 리셋 신호를 관측했습니다. 직전 실행의 레코드가 검사를 통과했습니다. 마지막으로 기록된 단계는 샘플 처리 완료였습니다. 그러면 진행이 멈춘 순간 어떤 명령을 실행 중이었을지에 대한 추측부터 걷어 낼 필요 없이 그 지점에서 조사를 시작할 수 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/14-watchdog-checkpoint
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/14-watchdog-checkpoint

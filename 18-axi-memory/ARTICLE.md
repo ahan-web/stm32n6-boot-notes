@@ -86,4 +86,4 @@ I have no measured bandwidth advantage to report for the alternatives. For now I
 
 Try moving the next write one step earlier in this C example to see when two buffers start competing for the same slots.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/18-axi-memory/placement.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/18-axi-memory/placement.c

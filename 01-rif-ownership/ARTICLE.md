@@ -90,4 +90,4 @@ On a device I would still need to verify the actual boot path, the trusted execu
 
 The public STM32N6 example includes the decision record and a host build command. Start at the single setup call in the main function, then follow the missing mailbox case through the submission check. That's where you can see exactly what an automatic retry would hide.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/01-rif-ownership
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/01-rif-ownership

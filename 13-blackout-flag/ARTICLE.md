@@ -70,4 +70,4 @@ For the next test on a target I would deliberately delay the reporting consumer,
 
 When I come back to the three events at the beginning, I want to hear three values from the sample consumer and one pending condition from the reporting consumer, assuming sufficient sample space. If somebody needs three individual blackout reports, that is a useful discovery to make during design. It changes the very first handoff, long before the network gets involved.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/13-blackout-flag
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/13-blackout-flag

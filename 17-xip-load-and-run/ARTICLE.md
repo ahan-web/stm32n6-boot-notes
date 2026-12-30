@@ -98,8 +98,8 @@ That is where I would end a review of this flashless design. While the setting i
 
 The small reader exercise below covers the last part of that test, deciding whether to accept a record once its bytes are available.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/10-config-reader
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/10-config-reader
 
 In this C example, you can see why clearing the ready flag alone still leaves the next save blocked after inference.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/17-xip-load-and-run/save.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/17-xip-load-and-run/save.c

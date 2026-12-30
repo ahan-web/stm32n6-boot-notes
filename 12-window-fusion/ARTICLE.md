@@ -70,4 +70,4 @@ These are tests of bookkeeping and policy behavior. I have no basis here for a c
 
 What I value about those two numbers beside the result is how quickly they make a disagreement concrete. I can point to the measurement that changed the rule and the older window that supplied the vote. When the second number is still missing, I can say exactly what the application has been able to observe so far.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/12-window-fusion
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/12-window-fusion

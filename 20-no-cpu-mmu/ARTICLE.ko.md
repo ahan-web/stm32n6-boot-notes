@@ -108,4 +108,4 @@ https://docs.kernel.org/mm/page_tables.html
 
 이 C 예제는 양쪽 복사본의 바이트가 완전히 같을 때도 이전 NOR 주소를 계속 참조하는 오류를 찾아냅니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/20-no-cpu-mmu/weights.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/20-no-cpu-mmu/weights.c

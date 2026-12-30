@@ -70,4 +70,4 @@ STM32N6에서 ThreadX 애플리케이션을 따라가다 보니 두 통신 방�
 
 처음의 이벤트 세 건으로 돌아가 보겠습니다. 샘플을 담을 자리가 충분하다면 샘플 소비자는 값 세 개를, 보고 담당 소비자는 대기 상태 한 건을 확인했으면 합니다. 누군가 정전 보고 세 건을 개별적으로 받아야 한다면 설계 단계에서 알아내는 것이 좋습니다. 그 요구사항에 따라 네트워크가 관여하기 훨씬 전인 첫 전달 단계부터 달라집니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/13-blackout-flag
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/13-blackout-flag

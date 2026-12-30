@@ -86,4 +86,4 @@ https://www.st.com/resource/en/reference_manual/rm0486-stm32n647657xx-armbased-3
 
 이 C 예제에서 다음 쓰기를 한 단계 앞당겨 두 버퍼가 언제부터 같은 슬롯을 두고 경쟁하는지 확인해 보시기 바랍니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/18-axi-memory/placement.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/18-axi-memory/placement.c

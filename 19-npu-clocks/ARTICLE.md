@@ -88,4 +88,4 @@ If I had room for just one more observation alongside the original wait, I would
 
 This C example shows how a thread can stay blocked even after the accelerator finishes and its interrupt handler runs.
 
-https://github.com/ahan-web/stm32n6-boot-notes/blob/main/19-npu-clocks/completion.c
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/blob/main/19-npu-clocks/completion.c

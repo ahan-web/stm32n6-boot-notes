@@ -68,4 +68,4 @@ RS-485에서 Modbus 방식으로 통신할 때는 슬레이브 식별자 외에�
 
 처음 던진 질문은 코드 리뷰에서도 여전히 유용합니다. 늦게 온 응답을 건네고 이 응답을 특정 장치의 이력에 넣을 근거가 되는 요청을 짚어 달라고 하겠습니다. 그 요청을 찾을 수 없다면 두 슬롯이 모두 그대로인지, 샘플을 건너뛴 이유가 무엇인지 확인하고 싶습니다. 시스템의 다음 처리 단계에서는 옆 장치에서 빌려 온 측정값보다 이력에 공백이 생긴 이유를 훨씬 설명하기 쉬울 것입니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/11-bus-discovery
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/11-bus-discovery

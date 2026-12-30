@@ -72,4 +72,4 @@ I would record the source of the request, the intended and detected roles when a
 
 If the requirement were to keep the previous application available throughout replacement, I would reopen the layout decision. I would want a design that preserves a usable previous image and specifies how to choose between images after an interruption. The shared download area by itself gives me a place to receive a candidate. My little broken word is the reason I stop the claim there.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/04-shared-staging
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/04-shared-staging

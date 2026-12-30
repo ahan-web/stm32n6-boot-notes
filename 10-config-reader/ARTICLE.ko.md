@@ -68,4 +68,4 @@ STM32N6 설정 처리 과정을 살펴보면서 특히 혼동하기 쉬운 질�
 
 작은 격자 프로그램은 읽기 루틴에 집중합니다. 플래시 드라이버가 없고 기록 도중 중단됐을 때의 동작이나 쓰기 처리량에 관해서는 아무것도 주장하지 않습니다. 이 프로그램의 쓸모는 바이트 하나를 바꿔 보고 호출부가 받을 설정과 그에 따라 나와야 할 설명을 모두 예측할 수 있다는 점입니다. 실제 설정이 왜 사라졌는지 조사하기 전에 바로 그 부분부터 확실히 해 두고 싶습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/10-config-reader
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/10-config-reader

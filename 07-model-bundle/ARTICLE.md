@@ -66,4 +66,4 @@ I would also carry one synthetic measurement through the restarted application a
 
 The evidence I had for packaging, transfer and inference did not establish one continuous run for every offered release. I would leave a gap in that history visible. When I look at a model version now, the follow-up I find most useful is concrete. Give me a measurement, show me how the next boot encoded it, and tell me which set of weights consumed those bytes. That is a version report I can begin to investigate.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/07-model-bundle
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/07-model-bundle

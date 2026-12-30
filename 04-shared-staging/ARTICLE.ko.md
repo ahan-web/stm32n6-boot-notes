@@ -72,4 +72,4 @@ USB 경로에서는 SSBL이 이미 실행 중입니다. 전송 과정에서 발�
 
 교체하는 내내 이전 애플리케이션을 사용할 수 있어야 한다면 저장 공간 배치부터 다시 검토하겠습니다. 이전 이미지를 사용 가능한 상태로 보존하고 중간에 작업이 끊기면 어느 이미지를 선택할지 명시하는 설계가 필요합니다. 공용 다운로드 영역 자체가 제공하는 것은 후보를 받을 공간입니다. 제가 그 이상을 보장한다고 말하지 않는 이유는 실습에서 깨진 저 짧은 단어에 있습니다.
 
-https://github.com/ahan-web/stm32n6-boot-notes/tree/main/04-shared-staging
+https://github.com/ahan-web/stm32n6-embedded-ai-architecture/tree/main/04-shared-staging
