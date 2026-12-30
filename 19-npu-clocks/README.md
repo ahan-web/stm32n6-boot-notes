@@ -1,5 +1,7 @@
 # What happened while the inference thread waited?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Follow one blocked caller through a synthetic cache miss, completion interrupt and semaphore post.
 
 ## Reading order

@@ -1,5 +1,7 @@
 # Which model pair became active?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 A host exercise about updating STM32N6 inference assets over the air.
 
 ## Reading order

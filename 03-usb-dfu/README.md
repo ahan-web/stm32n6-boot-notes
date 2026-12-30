@@ -1,5 +1,7 @@
 # From a YMODEM proposal to USB DFU
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 A sender can finish while the installation is still pending. Follow an application through the STM32N6 second-stage bootloader (SSBL) and keep initial loader programming separate.
 
 ## Reading order

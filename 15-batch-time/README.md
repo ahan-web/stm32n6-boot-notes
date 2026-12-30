@@ -1,5 +1,7 @@
 # When can a batch leave the sender?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Model capture times and an ambiguous retry in a TCP telemetry application.
 
 ## Reading order

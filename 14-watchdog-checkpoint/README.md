@@ -1,5 +1,7 @@
 # How far did the previous boot get?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Join a watchdog reset indication to the last credible checkpoint, then examine a coverage gap.
 
 ## Reading order

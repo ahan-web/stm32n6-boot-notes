@@ -1,5 +1,7 @@
 # Which RS-485 responder owns this sample?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Discover two fictional slave identifiers in a shared request stream.
 
 ## Reading order

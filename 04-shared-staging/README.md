@@ -1,5 +1,7 @@
 # Sharing a download area between USB and wireless updates
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Two receivers can agree on the same application and still fail during replacement. This STM32N6 note follows the candidate through one common installer.
 
 ## Reading order

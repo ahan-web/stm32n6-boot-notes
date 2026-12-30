@@ -1,5 +1,7 @@
 # Which sensor owns the last inference?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Interleave two sources while a sample rule and a slower window classifier share the display.
 
 ## Reading order

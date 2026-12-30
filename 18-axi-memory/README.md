@@ -1,5 +1,7 @@
 # When can the CPU reuse an NPU input buffer?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Test the next buffer against both the application image and a generated allocation.
 
 ## Reading order

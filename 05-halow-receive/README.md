@@ -1,5 +1,7 @@
 # Tracing Wi-Fi HaLow from DHCP to the UART ring
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 A TCP connection and a correctly delivered binary frame need different evidence. This STM32N6 example moves a known sample through a wrapping software ring.
 
 ## Reading order

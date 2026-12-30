@@ -1,5 +1,7 @@
 # Which boot attempt left the evidence?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Separate a ROM DFU observation from an early STM32N6 application fault.
 
 ## Reading order

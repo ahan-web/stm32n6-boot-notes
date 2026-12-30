@@ -1,5 +1,7 @@
 # Which copy of the weights will the device read?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Check the identity and contents of a synthetic constant pool. Then follow a separate Linux driver example through a page move and a device read.
 
 ## Reading order

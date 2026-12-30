@@ -1,5 +1,7 @@
 # What ended the NPU wait?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Replay a synthetic startup trace for a move to PSRAM on STM32N6.
 
 ## Reading order

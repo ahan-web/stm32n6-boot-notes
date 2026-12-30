@@ -1,5 +1,7 @@
 # Which events need their own slot?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Model two communication choices in a ThreadX application with a sequential host program.
 
 ## Reading order

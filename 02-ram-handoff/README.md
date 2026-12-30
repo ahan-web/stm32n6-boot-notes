@@ -1,5 +1,7 @@
 # Handing off a RAM image on STM32N6
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Which stage can say the App actually ran? This C11 example evaluates a boot record from the FSBL through the SSBL to the App.
 
 ## Reading order

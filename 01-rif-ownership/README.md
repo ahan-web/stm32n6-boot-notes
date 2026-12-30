@@ -1,5 +1,7 @@
 # Who Owns RIF Configuration Across Boot Stages?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 A configuration routine can outlive its caller. This STM32N6 note follows one Resource Isolation Framework (RIF) policy from the first bootloader through the second bootloader to the application. A small C program makes the handoff testable on a host.
 
 ## Reading order

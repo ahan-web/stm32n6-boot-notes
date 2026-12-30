@@ -1,5 +1,7 @@
 # When can the reader use a saved grid?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 A tiny flash configuration exercise with explicit fallback reasons.
 
 ## Reading order

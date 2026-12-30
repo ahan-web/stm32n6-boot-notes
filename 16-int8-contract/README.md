@@ -1,5 +1,7 @@
 # What can an INT8 reference vector establish?
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 Check a miniature input transformation before attempting to evaluate a model.
 
 ## Reading order

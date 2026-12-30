@@ -1,5 +1,7 @@
 # Confirming an application update over Wi-Fi HaLow
 
+[English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
+
 What can the sender, receiver, installer and running application each observe? A C11 model follows one STM32N6 application offer across a reset.
 
 ## Reading order
