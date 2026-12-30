@@ -1,6 +1,6 @@
 # What Made STM32N6 Development Feel More Like SoC Bring-Up Than Traditional MCU Programming?
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [Overview ADR](ADR.md)
 
 ![CPU instruction fetches, settings writes and NPU weight reads share one external NOR controller](cover.png)
 

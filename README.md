@@ -2,7 +2,7 @@
 
 What happens when the processor fetches instructions, a driver saves a setting and the NPU reads weights through the same external flash controller? That question connects these 20 articles on boot, updates, sensor data and inference.
 
-[Series overview in English](00-overview/ARTICLE.md) · [한국어 시리즈 개요](00-overview/ARTICLE.ko.md) · [Overview cover](00-overview/cover.png)
+[Series overview in English](00-overview/ARTICLE.md) · [한국어 시리즈 개요](00-overview/ARTICLE.ko.md) · [Overview cover](00-overview/cover.png) · [Overview ADR on shared flash handoffs](00-overview/ADR.md)
 
 [![The CPU, settings driver and NPU share a controller for external NOR access](00-overview/cover.png)](00-overview/ARTICLE.md)
 

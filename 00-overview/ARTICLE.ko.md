@@ -1,6 +1,6 @@
 # STM32N6 개발은 왜 기존 MCU 프로그래밍보다 SoC 초기 구동에 더 가깝게 느껴졌을까요?
 
-[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md)
+[English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](../README.md) · [개요 ADR (영문)](ADR.md)
 
 ![CPU의 명령어 인출과 설정 쓰기, NPU의 가중치 읽기가 외부 NOR 컨트롤러 하나를 공유하는 구조](cover.png)
 
