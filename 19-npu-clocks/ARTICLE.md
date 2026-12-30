@@ -8,7 +8,7 @@
 
 ## The task that stopped taking work
 
-One of the more useful signs of trouble came from a queue upstream of inference. It was filling up. Work was still arriving, but the task responsible for taking it off the queue had stopped coming back for more.
+On my own dev kit, one of the more useful signs of trouble came from a queue upstream of inference. It was filling up. Work was still arriving, but the task responsible for taking it off the queue had stopped coming back for more.
 
 By then the first inference had reached a wait for completion. The CPU had already read back the beginning of the weights in external PSRAM. The expected interrupt had failed to arrive. Eventually a watchdog reset brought the system back to the beginning of the same sequence.
 
@@ -20,7 +20,7 @@ It was an appealing explanation. It even accounted for why the problem might tur
 
 The network runtime can return control to its caller with an indication that it needs to wait. The caller then uses the wait operation supplied by the operating system adaptation layer. There are several implementations of that operation. Which one I get depends on the build.
 
-I checked the build options for the application that interested me. It ran the asynchronous runtime with a ThreadX port. Following the wait through that port led to a semaphore acquisition with an indefinite timeout. The inference thread could block there, leaving the scheduler free to run another ready thread.
+I checked the build options for the application I wrote. It ran the asynchronous runtime with a ThreadX port. Following the wait through that port led to a semaphore acquisition with an indefinite timeout. The inference thread could block there, leaving the scheduler free to run another ready thread.
 
 That gave the full queue a second use as evidence. There had been other activity while the consumer was absent. It still left room for the processor to have spent time idle between bursts of work. To find out whether the core slept during a particular accelerator request I would need to follow the idle policy and observe entry into the relevant power state.
 

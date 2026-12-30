@@ -8,7 +8,7 @@
 
 ## Which direction did the evidence travel?
 
-One line in a development history caught my attention. A server on a computer had received application messages from a device using a sub-GHz HaLow modem. The entry sat beside successful checks for joining the network, obtaining a lease and opening a TCP connection. It looked like a good place to close a connectivity investigation.
+One line in the development history of the firmware I wrote for my own dev kit caught my attention. A server on a computer had received application messages from a device using a sub-GHz HaLow modem. The entry sat beside successful checks for joining the network, obtaining a lease and opening a TCP connection. It looked like a good place to close a connectivity investigation.
 
 Further on, the same history described trouble keeping count of bytes arriving at the microcontroller. I went back to the server observation and drew an arrow beside it. The messages had gone from the application towards the computer. The bytes I wanted to account for were coming from the modem into the application.
 
@@ -18,7 +18,7 @@ I decided to read the record as two investigations. One concerns how far the dev
 
 ## A lease is a useful place to stop
 
-The earlier network investigation contains a particularly helpful before and after observation. There was a problem with the bridge at the access point. After a correction the record shows the DHCP exchange completing and the device moving on to its TCP connection. That gave me a concrete reason to keep address assignment separate from joining the wireless network.
+My earlier network investigation contains a particularly helpful before and after observation. There was a problem with the bridge at the access point. After a correction the record shows the DHCP exchange completing and the device moving on to its TCP connection. That gave me a concrete reason to keep address assignment separate from joining the wireless network.
 
 Imagine a device reporting that it has joined, then waiting for a lease that never appears. I would like to know whether the request reached the part of the network that could answer it. Did a reply come back? Could the modem report that result to the controller? Changing the application message parser at this point would leave several much earlier questions unanswered.
 
@@ -28,7 +28,7 @@ The source helped me place the next check. The connection task handles the acces
 
 ## Following the byte through the selected build
 
-I found more than one explanation of how the serial receive path was supposed to work. An earlier design used direct memory access, or DMA, alongside interrupt handling. The driver still contains code for that arrangement. I could spend a long time studying how it synchronizes positions and learn very little about the route selected in the source in front of me.
+I found more than one explanation of how the serial receive path was supposed to work. My earlier design used direct memory access, or DMA, alongside interrupt handling. The driver still contains code for that arrangement. I could spend a long time studying how it synchronizes positions and learn very little about the route selected in this version of my code.
 
 I checked the receive selection first. It disables DMA reception. In the corresponding initialization path the driver enables UART interrupt reception. I then followed the interrupt handler, which drains available input and passes each byte to a routine that puts it in a software ring. In that branch I could see the write position advance alongside the store.
 
@@ -40,7 +40,7 @@ A configuration switch, an initialization branch and a handler that actually mov
 
 ## A cursor can get ahead of the data
 
-The migration history describes an earlier overlap between interrupt reception and DMA handling. The reported write position advanced too far relative to the incoming data. I would be careful about translating that observation into a claim that the radio delivered a duplicate packet. A local counter can get ahead even when the sender emitted exactly what it intended.
+My migration notes describe an earlier overlap between interrupt reception and DMA handling. The reported write position advanced too far relative to the incoming data. I would be careful about translating that observation into a claim that the radio delivered a duplicate packet. A local counter can get ahead even when the sender emitted exactly what it intended.
 
 Think of a producer that places a byte in a ring and advances its write position. Now let another path advance the same logical position for the same event. The consumer has been promised more data than the first producer supplied. Depending on the implementation it might encounter stale storage, an unexpected value or a gap. Those possibilities call for different evidence from a repeated transmission over the air.
 

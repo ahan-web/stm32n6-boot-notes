@@ -2,7 +2,7 @@
 
 ## Context
 
-An earlier Wi-Fi HaLow investigation records a DHCP success after a bridge correction, then a working TCP session and application messages at a host. Separate migration notes describe a receive cursor advancing too far with overlapping receive mechanisms. A historical hybrid design used direct memory access (DMA). In the STM32N6 source reviewed here DMA reception is disabled. During normal reception the UART interrupt drains incoming bytes into a software ring. The task consumes binary spans according to announced lengths.
+My notes from an earlier Wi-Fi HaLow investigation on my own dev kit show a DHCP success after a bridge correction, then a working TCP session and application messages at a host. Separate migration notes from that work describe a receive cursor advancing too far with overlapping receive mechanisms. A historical hybrid design used direct memory access (DMA). In the STM32N6 code I wrote for this version, DMA reception is disabled. During normal reception the UART interrupt drains incoming bytes into a software ring. The task consumes binary spans according to announced lengths.
 
 ### Requirements and specification
 
@@ -24,7 +24,7 @@ The exercise assumes a sub-GHz HaLow modem and a network requiring a lease follo
 
 ## Decision and rationale
 
-Choose the interrupt producer and a length-aware task consumer. The reviewed implementation gives a concrete place to inspect each write. Keeping DMA as the sole producer could also satisfy the ownership rule, but requires a separate demonstration of position tracking. The historical overlap is a reason to check that contract carefully.
+Choose the interrupt producer and a length-aware task consumer. My implementation gives a concrete place to inspect each write. Keeping DMA as the sole producer could also satisfy the ownership rule, but requires a separate demonstration of position tracking. The historical overlap is a reason to check that contract carefully.
 
 ## Consequences
 

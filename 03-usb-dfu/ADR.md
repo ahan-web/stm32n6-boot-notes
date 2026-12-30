@@ -2,7 +2,7 @@
 
 ## Context
 
-ADR-003 records a YMODEM proposal and the decision to use USB Device Firmware Upgrade (DFU) in a bare-metal second-stage bootloader (SSBL). The reviewed STM32N6 path handles pending work before the button window. A valid selection switches USB from a serial interface to DFU. A callback records work for the next boot and requests a reset. Separate programming operations install the loaders themselves.
+My early decision record describes a YMODEM proposal and the decision to use USB Device Firmware Upgrade (DFU) in a bare-metal second-stage bootloader (SSBL). My STM32N6 boot path handles pending work before the button window. A valid selection switches USB from a serial interface to DFU. A callback records work for the next boot and requests a reset. Separate programming operations install the loaders themselves.
 
 ### Requirements and specification
 

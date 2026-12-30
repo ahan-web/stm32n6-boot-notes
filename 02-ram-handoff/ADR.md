@@ -2,7 +2,7 @@
 
 ## Context
 
-The STM32N6 path under review has a first-stage bootloader (FSBL) configured to load the second stage (SSBL) into RAM. The SSBL reads a fixed span for the application (App), checks the initial stack value against a range and tests the low bit of the entry value. It requests USB shutdown, quiesces tick and interrupt state, selects the App vector table and stack, and calls the entry through a function pointer. A historical report includes an App heartbeat. That log is disabled in the reviewed source.
+The STM32N6 boot path I traced on my own dev kit has a first-stage bootloader (FSBL) configured to load the second stage (SSBL) into RAM. The SSBL reads a fixed span for the application (App), checks the initial stack value against a range and tests the low bit of the entry value. It requests USB shutdown, quiesces tick and interrupt state, selects the App vector table and stack, and calls the entry through a function pointer. An earlier report from that work includes an App heartbeat. That log is disabled in this version of my code.
 
 ### Requirements and specification
 

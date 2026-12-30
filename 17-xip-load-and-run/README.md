@@ -2,7 +2,7 @@
 
 [English article](ARTICLE.md) · [한국어 아티클](ARTICLE.ko.md) · [Cover](cover.png)
 
-Follow a single NOR from an indirect save through a mapped inference and back to the writer.
+Follow a single NOR from an indirect save through a mapped inference and back to the writer. On my own dev kit, I confirmed that the later build copied weights from NOR to PSRAM on a separate XSPI interface.
 
 ## Reading order
 

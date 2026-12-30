@@ -4,7 +4,7 @@
 
 One asynchronous inference needs working SRAM and a cacheable external weight read. The ThreadX port waits indefinitely on a completion semaphore. The job must progress, raise its completion interrupt and release the waiter even if the idle policy permits ordinary Sleep.
 
-In the original investigation a CPU read of PSRAM succeeded, yet the expected completion interrupt never arrived. A cache initialization hook had left the accelerator cache and its RAM unprepared. Inference returned after several changes, including clock setup, controller reset and restoration of the external path. No trace established that a clock disappeared during Sleep.
+When I hit this on my own dev kit, a CPU read of PSRAM succeeded, yet the expected completion interrupt never arrived. A cache initialization hook had left the accelerator cache and its RAM unprepared. Inference returned after several changes, including clock setup, controller reset and restoration of the external path. No trace established that a clock disappeared during Sleep.
 
 ## Decision Drivers
 

@@ -10,7 +10,7 @@
 
 Suppose I change how often a device sends a report. On a microcontroller running its application from internal flash, with settings on a separate serial memory, I can usually follow that request straight into the storage driver. I can take the serial interface apart and set it up again without wondering where the processor will get the next instruction in the driver.
 
-On this STM32N6 I had to ask that question before I could even get to the erase command.
+With the STM32N6 on my own dev kit, I had to ask that question before I could even get to the erase command.
 
 Flashless here means the microcontroller has no internal program flash. It has boot ROM and internal RAM. I needed somewhere to keep the firmware across power cycles. I chose to put the boot images, a download area and the settings on the same external NOR. Sharing that device was a separate decision, and it made a fairly ordinary request to save an interval interesting.
 
@@ -70,7 +70,7 @@ The configuration read on that boot had returned zeros. The temporary change cov
 
 I can point to that result without assigning a universal clock limit to the NOR or claiming to have measured the timing margin. It also explains why I would keep the read made after reset in the test even if a read immediately after programming looked fine.
 
-The kind of reset deserves a line in the test report too. In a separate investigation, the reset button brought the firmware back while a software restart went into the ROM download path. Changing the external reset pulse configuration restored flash boot. That observation says which path came back. It does not establish the waveform or implicate a particular NOR command.
+The kind of reset deserves a line in the test report too. When I investigated a separate issue, the reset button brought the firmware back while a software restart went into the ROM download path. Changing the external reset pulse configuration restored flash boot. That observation says which path came back. It does not establish the waveform or implicate a particular NOR command.
 
 ## Why did an inference change the next save?
 
@@ -84,7 +84,7 @@ The immediate fix asked the driver to tear down the NOR interface after inferenc
 
 There was one more question for that intermediate version. Who would put the mapping back before another inference? The inference software had its own flag that let it skip setup. I could see how the next save would get a fresh start. I could not establish the reverse trip from that fix alone.
 
-The longer-term change removed the reason for that round trip. At startup the application reads weights indirectly from NOR into external PSRAM on a different XSPI interface. It also reads the model parameters it needs into internal RAM. In that configuration the accelerator reads the weights from mapped PSRAM. Saving an interval no longer requires the application to restore a NOR mapping for the next inference.
+The longer-term change removed the reason for that round trip. At startup the application reads weights indirectly from NOR into external PSRAM on a different XSPI interface. It also reads the model parameters it needs into internal RAM. In the configuration I confirmed, the accelerator reads the weights from mapped PSRAM. Saving an interval no longer requires the application to restore a NOR mapping for the next inference.
 
 ## What I still check on the way back
 

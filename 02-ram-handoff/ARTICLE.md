@@ -10,7 +10,7 @@
 
 If I had to pick a line from a boot log to mark the start of the application, I would have been tempted to pick the one that announces the jump. It comes after the loader prints the initial stack and entry values. It even gives me a convenient place to stop reading when I am comparing a good run with a bad one.
 
-I went looking for the statement immediately after that message. It calls another routine. Inside that routine the loader still has to stop its USB device, deal with interrupt state, change the vector table, select a stack and finally call the application entry point. All of that work lies on the far side of the line I was about to use as evidence.
+In the bootloader code I wrote for my own dev kit, I went looking for the statement immediately after that message. It calls another routine. Inside that routine the loader still has to stop its USB device, deal with interrupt state, change the vector table, select a stack and finally call the application entry point. All of that work lies on the far side of the line I was about to use as evidence.
 
 There is a practical reason to put a message there. The loader is about to give up a channel it uses to talk to me. If I move the print closer to the transfer of control, I may lose the means to see it. I would keep the early message and change the question I ask of it. Did the loader accept the candidate and reach its departure routine?
 
@@ -42,9 +42,9 @@ For the public example I represented the outcomes of the two comparisons with se
 
 The shutdown sequence gave me a different set of counterexamples. Consider a good image and an old periodic tick that is still active. Fixing the image layout would leave the tick exactly as it was. Or take a quiet system where the vector table still selects the loader. In that case I could repeat the shutdown and still have a context problem.
 
-The reviewed routine asks USB to stop and deinitialize. It disables interrupts, suspends the tick, clears timer state and walks through interrupt controls to disable sources and clear pending requests. It then selects the application vector table and changes the stack and control state. Interrupts are enabled again before the call through the entry pointer. I care about the ordering because each change narrows what the old code can safely assume.
+My handoff routine asks USB to stop and deinitialize. It disables interrupts, suspends the tick, clears timer state and walks through interrupt controls to disable sources and clear pending requests. It then selects the application vector table and changes the stack and control state. Interrupts are enabled again before the call through the entry pointer. I care about the ordering because each change narrows what the old code can safely assume.
 
-An earlier description illustrated the final transfer with assembly. The implementation I followed expresses the last call in C. For a discussion about responsibilities I can work with either description. For a review of what happens to the stack between changing it and reaching the application I would want the instructions generated for the exact build. An old illustration cannot answer that question for a new executable.
+An earlier description of this handoff illustrated the final transfer with assembly. My implementation expresses the last call in C. For a discussion about responsibilities I can work with either description. For a review of what happens to the stack between changing it and reaching the application I would want the instructions generated for the exact build. An old illustration cannot answer that question for a new executable.
 
 I also have to be careful with verbs. I can see the requests to stop the USB device. The routine discards the return values of those calls. Writing down that the device was quiet would require another observation. In my example I deliberately ask for a stronger fact than the presence of a shutdown call. The test supplies the answer directly so the distinction stays visible.
 
@@ -62,7 +62,7 @@ The last trial takes away just the application witness. Everything the loader ne
 
 ## When a heartbeat disappears from the test
 
-A historical debugging account gave me a useful example of positive evidence. It described the application USB serial interface appearing again and included a heartbeat from application code. I can give those observations different jobs. Seeing the interface return tells me something about the host connection. Seeing the application produce its own message puts execution inside code I wanted to reach.
+An earlier debugging record from this work gave me a useful example of positive evidence. It described the application USB serial interface appearing again and included a heartbeat from application code. I can give those observations different jobs. Seeing the interface return tells me something about the host connection. Seeing the application produce its own message puts execution inside code I wanted to reach.
 
 Then I checked the switch that controls heartbeat logging in the application source. It was off. If I copied the earlier acceptance procedure verbatim, I could wait for a message the build had no intention of sending. That discovery made the unknown result in the little program considerably more useful to me.
 

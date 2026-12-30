@@ -12,7 +12,7 @@ I found a flag for YMODEM in the USB serial code. A transmit routine consults it
 
 What I wanted next was a place where the receiver actually took control. Who sets the flag, starts a session, accepts the file and tells the rest of the loader what arrived? The flag starts clear. I could follow the code that consults it, but I could not trace an active YMODEM exchange through the startup path I was reviewing.
 
-The decision record helped. ADR-003 describes an earlier proposal involving YMODEM over a serial interface and an operating system in the second stage bootloader, or SSBL. It also records the decision to use USB Device Firmware Upgrade, usually shortened to DFU, in a bare metal loader. The old flag made sense as a clue to the proposal. For instructions on sending an application I needed to follow the selected path.
+My decision record helped. It describes an earlier proposal involving YMODEM over a serial interface and an operating system in the second stage bootloader, or SSBL. It also records the decision to use USB Device Firmware Upgrade, usually shortened to DFU, in a bare metal loader. The old flag made sense as a clue to the proposal. For instructions on sending an application I needed to follow the selected path.
 
 I find it useful to look at this choice from the desk of the person holding the cable. Which program should already be running on the device? What visible change tells me it is listening for an image? If the host reports that it finished, what work could still fail after I put the cable down?
 
