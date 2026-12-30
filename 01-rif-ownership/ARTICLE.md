@@ -88,10 +88,6 @@ I would reopen the decision if a recovery path bypassed the SSBL or a reset clea
 
 On a device I would still need to verify the actual boot path, the trusted execution context and write permissions, then read back the settings and check what survives each relevant transition. The C program has no register locks, clock dependencies or bus faults. Having one writer in the source is a software convention. Hardware enforcement remains an open question.
 
-I described the original startup puzzle in this post.
-
-https://www.linkedin.com/feed/update/urn:li:activity:7543651961343025152/
-
 The public STM32N6 example includes the decision record and a host build command. Start at the single setup call in the main function, then follow the missing mailbox case through the submission check. That's where you can see exactly what an automatic retry would hide.
 
 https://github.com/ahan-web/stm32n6-boot-notes/tree/main/01-rif-ownership
