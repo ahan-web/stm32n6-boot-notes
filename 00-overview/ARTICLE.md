@@ -48,7 +48,7 @@ I show why I’d ask the application for its version in the first session after 
 
 I use a model update to ask whether the selected weights and the input layout belong together.
 
-**10 · [My firmware booted with defaults. What happened to the saved settings?](../10-config-reader/ARTICLE.md)**
+**10 · [My firmware booted with defaults. What happened to the saved settings?](../10-config-reader/ARTICLE.md)** · [LinkedIn original](https://www.linkedin.com/pulse/my-firmware-booted-defaults-what-happened-saved-settings-kim-gzrqc/)
 
 A reader can reject a perfectly intact record if it expects a different layout.
 

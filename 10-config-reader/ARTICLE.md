@@ -48,6 +48,8 @@ A migration reader is attractive when a change is easy to explain. If a field mo
 
 The cost grows when several generations remain in use. Every conversion becomes another path I need to test with old records, including ones that were legal under assumptions the current application no longer makes. I would keep a small set of independently constructed examples for each supported layout. Building every old fixture with today's writer would give me very little protection against forgetting yesterday's rules.
 
+I applied the simple policy to my own settings record. When I added one field, I raised the layout version, and the reader now rejects every record with an older one. It falls back to defaults and leaves the stored bytes alone. That protection lasts only until something is saved. A save writes the whole active structure, so saving even one changed setting after the fallback would replace the old record with one that includes the defaults. A test that stops at reading would never show it.
+
 Individual field recovery can also be useful. I might preserve a display preference while resetting an unrelated scheduling option. I would draw the boundary around fields whose meaning is independent. Rows and columns belong in the same decision because their product is what matters. The same question applies to settings whose relationship becomes visible only when two tasks begin to run.
 
 ## The write that happens much later

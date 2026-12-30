@@ -13,6 +13,7 @@ Equal element counts can hide shape changes. A swapped pair can pass a length ch
 1. Compare final classes. This is convenient with a model but many byte errors can leave a class unchanged.
 2. Compare every encoded value to hand calculations. This localizes preprocessing differences but covers only selected inputs.
 3. Use a labeled evaluation first. This measures a larger system but requires independent data and complicates diagnosis of input errors.
+4. Run a small reference network to completion first. This narrows a stalled execution path but says nothing about the input bytes or the compatibility of a different candidate.
 
 ## Decision & rationale
 

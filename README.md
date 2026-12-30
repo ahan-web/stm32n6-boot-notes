@@ -1,4 +1,4 @@
-# STM32N6 boot notes
+# STM32N6 Embedded AI System Architecture
 
 What happens when the processor fetches instructions, a driver saves a setting and the NPU reads weights through the same external flash controller? That question connects these 20 articles on boot, updates, sensor data and inference.
 

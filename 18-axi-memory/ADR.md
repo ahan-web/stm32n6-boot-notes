@@ -26,4 +26,4 @@ Keep staging and copy into the runtime's input after release. The producer can w
 
 ## Consequences
 
-This spends SRAM and a copy to permit overlap in time. A shared bank deserves a traffic check even when storage is disjoint. Revisit direct preparation if the runtime guarantees earlier access. Compare identical handoff bytes and outputs, producer stalls and time to a usable result under representative traffic before claiming a gain.
+This spends SRAM and a copy to permit overlap in time. Compare the generated input and output ranges on every regeneration. If they overlap, the output cannot be filled with a marker before the job to check that it was written. A shared bank deserves a traffic check even when storage is disjoint. Revisit direct preparation if the runtime guarantees earlier access. Compare identical handoff bytes and outputs, producer stalls and time to a usable result under representative traffic before claiming a gain.

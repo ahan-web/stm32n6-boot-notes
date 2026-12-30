@@ -18,6 +18,8 @@ The display updates on every sample. Before the first successful inference it mu
 
 Keep a circular window, count and optional vote for each source. Replace the vote on a successful scheduled evaluation, including a negative one. Report which positive contributors are present and track availability separately.
 
+In the application behind this exercise, rules were completed first as the whole decision path while inference was switched off. They stayed when inference returned, so the policy that combines the two is permanent and needs its own tests.
+
 ## Consequences
 
 The reader can distinguish waiting from an available quiet vote. Memory grows with the number of sources. Revisit expiry and gap handling before interpreting irregular streams or long periods of inference failure.

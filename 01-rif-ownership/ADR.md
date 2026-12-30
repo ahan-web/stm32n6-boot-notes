@@ -10,7 +10,7 @@ An early architecture decision record (ADR) assigned Resource Isolation Framewor
 | Second-stage bootloader (SSBL) | Startup calls isolation setup just after clock setup and before dependent drivers. Its body configures bus masters and peripheral targets. | This is where the reviewed path issues the configuration calls. |
 | Application (App) | Startup calls a similarly named hook. Its body is empty. | A breakpoint at the hook can fire without any policy write. |
 
-An earlier revision had both loaders configuring some of the same resources. A subsequent change disabled the FSBL module and removed its call while retaining the SSBL setup. That explains how the older ADR and the current source can coexist. Source history alone cannot establish the state of a running device or every reason behind the change.
+An earlier revision had both loaders configuring some of the same resources. The list had grown from peripherals to the clocks, pins and PHY behind them, so each addition had to be made twice. A subsequent change disabled the FSBL module and removed its call while retaining the SSBL setup. That explains how the older ADR and the current source can coexist. Source history alone cannot establish the state of a running device or every reason behind the change.
 
 ### Specification for this example
 

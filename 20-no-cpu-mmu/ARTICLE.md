@@ -28,13 +28,13 @@ I can set up the memory protection unit, or MPU, to restrict writes or instructi
 
 ## Where I made the change
 
-I went back to the earlier placement record. The network had used a pool in the flash window for its constants. The references appeared in multiple places in the generated description. Editing one occurrence by hand would have left me with the problem of finding all the others, then doing it again on the next build.
+I went back to the earlier placement record. The network had used a pool in the flash window for its constants. The references appeared in multiple places in the generated description. Editing one occurrence by hand would have left me with the problem of finding all the others, then doing it again on the next build. I also considered redefining the runtime's address translation so that a flash address would come out as a PSRAM address. It would have left the generated file untouched. Then I followed the references and found that only some of them went through that translation. The others used the base address directly, so the network could have ended up reading from both memories.
 
 I found the change in the memory pool description used to generate the network. The revised description offered PSRAM as the external pool for constants and left the NOR pool out. On the firmware side, the build selected the startup copy path. That code checks whether PSRAM is mapped and refuses the copy if the check fails.
 
 I followed the regenerated output past the list of available pools to the references used for weights. Their base agreed with the start of the destination used by the firmware. Offsets within the pool selected the individual pieces of data.
 
-The distinction between the beginning of a stored image and the beginning of its payload matters here. The flash reader knows how to find the weight bytes within the stored material. The application copies those bytes to the base expected by the network. Carrying a storage header over to that base would shift every weight by the length of the header. A check that compared two copies of the same wrong slice could still pass.
+The distinction between the beginning of a stored image and the beginning of its payload matters here. The flash reader knows how to find the weight bytes within the stored material. The application copies those bytes to the base expected by the network. My plan had reserved space for the header at the start of PSRAM, and the layout I generated didn't. Carrying the header over to that base would shift every weight by the length of the header. A check that compared two copies of the same wrong slice could still pass.
 
 I checked the application linker script too. It placed the running firmware in internal SRAM. The network used absolute pool addresses for these weights, so there was no application section I could slide across to PSRAM to fix the references. ST also supports other arrangements, including relative placement. The useful question for a new build is which tool gets the last word on this particular buffer.
 

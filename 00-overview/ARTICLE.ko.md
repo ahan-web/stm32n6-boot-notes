@@ -18,7 +18,7 @@
 
 애플리케이션에 남은 빈 설정 훅을 단서로 버스 마스터와 그 타깃의 접근 권한을 설정한 로더까지 거슬러 올라갔습니다.
 
-**02 · [STM32N6에서 RAM에 올린 애플리케이션으로 제어권이 넘어갔는지 누가 확인할 수 있을까요?](../02-ram-handoff/ARTICLE.ko.md)** · [LinkedIn 원문](https://www.linkedin.com/pulse/who-can-confirm-ram-handoff-stm32n6-youngwook-kim-qblhc/)
+**02 · [STM32N6에서 RAM에 올린 애플리케이션의 실행은 누가 확인할 수 있을까요?](../02-ram-handoff/ARTICLE.ko.md)** · [LinkedIn 원문](https://www.linkedin.com/pulse/who-can-confirm-ram-handoff-stm32n6-youngwook-kim-qblhc/)
 
 로더의 마지막 메시지부터 애플리케이션의 첫 하트비트까지 어떤 작업이 남아 있는지 따라가 봤습니다.
 
@@ -48,7 +48,7 @@
 
 모델 업데이트 사례를 통해 선택한 가중치와 입력 데이터의 레이아웃이 서로 맞는지 따져 봤습니다.
 
-**10 · [제 펌웨어가 기본값으로 부팅됐습니다. 저장해 둔 설정은 어디로 갔을까요?](../10-config-reader/ARTICLE.ko.md)**
+**10 · [제 펌웨어가 기본값으로 부팅됐습니다. 저장해 둔 설정은 어디로 갔을까요?](../10-config-reader/ARTICLE.ko.md)** · [LinkedIn 원문](https://www.linkedin.com/pulse/my-firmware-booted-defaults-what-happened-saved-settings-kim-gzrqc/)
 
 읽기 루틴이 예상하는 레이아웃이 다르면 전혀 손상되지 않은 레코드도 거부할 수 있습니다.
 
@@ -62,11 +62,11 @@
 
 뒤늦게 온 응답을 다음 요청과 대조해 어느 센서의 측정값으로 기록되는지 확인했습니다.
 
-**12 · [첫 신경망 추론 결과가 나오기 전, 센서는 무엇을 보고해야 할까요?](../12-window-fusion/ARTICLE.ko.md)**
+**12 · [첫 신경망 추론 결과가 나오기 전, 센서는 무엇을 보고해야 할까?](../12-window-fusion/ARTICLE.ko.md)**
 
 샘플 이력을 따로 관리하는 센서 두 개에서 규칙에 따른 판정과 신경망 추론 결과를 추적했습니다.
 
-**13 · [샘플은 하나씩 세고 정전 알림은 하나로 합쳐져도 된다고 보는 이유](../13-blackout-flag/ARTICLE.ko.md)**
+**13 · [샘플은 하나씩 세고 정전 알림은 하나로 합치려는 이유](../13-blackout-flag/ARTICLE.ko.md)**
 
 알림 두 건이 하나로 합쳐지면 어떤 정보가 사라지는지 따져 봤습니다.
 
@@ -80,7 +80,7 @@
 
 부팅 초기의 장애를 통해 플래시 매핑이 어떻게 사라질 수 있는지 알게 됐습니다. 그 경험을 바탕으로 간접 쓰기를 계획했습니다.
 
-**18 · [STM32N6에서 다음 입력은 어느 SRAM 뱅크에 두는 게 좋을까요?](../18-axi-memory/ARTICLE.ko.md)**
+**18 · [STM32N6에서 다음 입력은 어느 SRAM 뱅크에 두는 게 좋을까?](../18-axi-memory/ARTICLE.ko.md)**
 
 애플리케이션은 AXISRAM1에서 실행됐습니다. 신경망 컴파일러는 입력을 AXISRAM5에 배치했습니다. CPU는 언제 그 공간을 안전하게 재사용할 수 있을까요?
 
@@ -94,7 +94,7 @@
 
 정확도를 평가하기 전에 전처리를 검증할 수 있도록 입력 네 바이트를 손으로 계산했습니다.
 
-**08 · [가중치는 PSRAM에 도착했는데 NPU는 왜 계속 기다리고 있었을까요?](../08-psram-completion/ARTICLE.ko.md)** · [LinkedIn 원문](https://www.linkedin.com/pulse/weights-reached-psram-why-npu-still-waiting-youngwook-kim-tki5c/)
+**08 · [가중치는 PSRAM에 복사됐는데 왜 NPU 작업 완료를 계속 기다렸을까요?](../08-psram-completion/ARTICLE.ko.md)** · [LinkedIn 원문](https://www.linkedin.com/pulse/weights-reached-psram-why-npu-still-waiting-youngwook-kim-tki5c/)
 
 CPU에서는 가중치를 읽을 수 있었습니다. 그래도 가속기의 캐시 설정과 대기 중인 스레드에 완료 사실이 전달되는 경로를 확인해야 했습니다.
 

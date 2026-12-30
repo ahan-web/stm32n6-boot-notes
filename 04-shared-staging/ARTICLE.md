@@ -38,11 +38,13 @@ In the startup path I reviewed the SSBL tries pending work before the normal but
 
 ## Where the destination comes from
 
-I initially expected the installer to use the type saved by the receiver as a routing instruction. Following the call changed my reading. The apply routine takes a size and inspects the beginning of the staged content. It recognizes different formats and selects a destination accordingly. An unfamiliar header can stop the attempt before the destination erase.
+My first design let the type saved by the receiver choose the destination. I changed that early on. The staged content already says what it is, so a separate field gave me the same fact to maintain twice and a setting to forget. The apply routine takes a size and inspects the beginning of the content instead. An early version treated anything that didn't look like an application as data. The one I reviewed recognizes each format and selects a destination accordingly. An unfamiliar header can stop the attempt before the destination erase.
 
 Now consider a more awkward input. The receiver says it intended to deliver an application. The content looks like a recognized data package. Routing entirely by the stored intent and routing entirely by the recognized header can each produce a clear answer. They can also produce different answers for exactly the same candidate.
 
 For my host exercise I chose to refuse that conflict. The receiver supplies an intended role and the staged content supplies a symbolic header. Both have to agree. This is an extra requirement I put in the exercise. I would need evidence of an actual comparison before attributing the same protection to the loader I read.
+
+My rule still has a blind spot. Suppose a loader image is packaged with the same marker as an application. The intent says application, the header says application and the two agree. The exercise program would install it in the wrong place. One way to catch that is to have the image state its role, or to check the address range it was built for.
 
 There is a cost to the stricter rule. A receiver that cannot identify the format reliably might leave the intent empty or supply an outdated label. An installer that could otherwise identify the content would now refuse it. I would only add this comparison to an actual interface after deciding who can maintain the second description and what to do when it is wrong.
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-The reader supports layout 2 and graph 8. Weights and preprocessing must carry the same positive compatibility group. A version save may precede installation or fail independently. The exercise requires a fresh report of the selected pair after startup.
+The reader supports layout 2 and graph 8. Weights and preprocessing must carry the same positive compatibility group. At first no code updated the saved version after a model download, so a successful update still reported the old number. Saving before the reset request fixed that case and lets the record precede installation. An installation over USB bypasses the save. The exercise requires a fresh report of the selected pair after startup.
 
 ## Decision Drivers
 

@@ -22,11 +22,13 @@ I picture a sample queue as a short section of a recording. Each accepted entry 
 
 The choice I made for a small host program was to keep the older entries and reject a new one when the queue is full. It is easy to test because I can predict exactly which values the consumer should receive. It is also a choice with a cost. Under sustained pressure the consumer keeps working through older information while more recent observations are lost.
 
+Rejecting a new entry protects the old ones only if the producer can't overwrite them while they wait. Suppose the queue carries pointers and the values live in a pool that the producer reuses in rotation. The producer fills the next slot before asking the queue for space, and the pool has no more slots than the queue. A rejected value may then already have overwritten the oldest one still waiting. The drop counter would look perfectly correct. I would reserve a free pool slot first or copy the value into the queue, as the host program does.
+
 I could drop the oldest entry instead. That might suit a display whose owner wants to see the most recent state. For a windowed algorithm I would then need to decide whether the new history is continuous enough to use. If a sample disappears without leaving any indication of the gap, the consumer can mistake two distant measurements for neighbors.
 
 Blocking the producer is a third option when the producer can afford to wait. I would look closely at what else that producer is responsible for. A thread that also polls other instruments can change their sampling schedule when it waits for queue space. The apparent improvement in queue loss might come from collecting fewer observations in the first place.
 
-This is why I would measure attempted production, accepted entries, rejected entries and consumption separately. I would also record the age of an entry when work begins. A perfectly balanced pair of totals at the end of a run can conceal a period when every decision was based on old data.
+This is why I would measure attempted production, accepted entries, rejected entries and consumption separately, along with the age of an entry when work begins. Matching totals for accepted and consumed entries at the end of a run can conceal a period when every decision was based on old data.
 
 ## The meaning of a set bit
 

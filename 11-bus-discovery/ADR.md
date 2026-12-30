@@ -13,6 +13,7 @@ A delayed response can be well formed. Discovery order may differ from poll orde
 1. Store the last bus value globally. This costs little but loses the source as soon as the scheduler advances.
 2. Append every intact sender to a roster. This handles new arrivals but also accepts late replies outside their transaction.
 3. Reserve one slot per candidate and validate against the pending poll. This costs memory for silent nodes but preserves ownership.
+4. Scan again after repeated errors and switch to whichever node answers. An early version of the code did this. It helps a single history recover, but with several histories a switch can change the owner.
 
 ## Decision & rationale
 

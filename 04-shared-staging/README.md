@@ -38,4 +38,4 @@ The words are fictional byte patterns. A short write leaves `nld` in the App des
 
 ## Where the analogy ends
 
-The source field labels a completed or incomplete record. No transport runs. Three payload characters stand in for bounded content. The model writes over old characters without erasing. Real erase operations can disturb a larger area. No persistent state, power interruption, retry guarantee or automatic rollback is simulated.
+The source field labels a completed or incomplete record. No transport runs. The target check compares labels only, so a loader image packaged with an application header and a matching intent would be accepted. Three payload characters stand in for bounded content. The model writes over old characters without erasing. Real erase operations can disturb a larger area. No persistent state, power interruption, retry guarantee or automatic rollback is simulated.

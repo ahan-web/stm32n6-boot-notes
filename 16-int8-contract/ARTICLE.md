@@ -12,7 +12,7 @@ If I gave a desktop preparation script and an embedded application the same few 
 
 I want values that make it easy to see if two features have traded places. I want a value just below a center, another just above it and a pair far enough out to reach the limits of the integer representation. I would like to predict the result of every operation with a pencil. A representative afternoon of sensor data might be much less convenient for this particular job.
 
-While looking at an INT8 deployment path for STM32N6, I kept coming back to the difference between getting a usable output from a network and knowing whether that output was right for the application. A reference model can be tremendously useful in getting the machinery to run. Its ability to return a confident answer tells me very little about how often the answer deserves that confidence.
+While I was working on an INT8 deployment path for STM32N6, the first inference never came back. The converter, the runtime, the input layout and the location of the weights had all changed around the same time. I replaced the candidate model with a small dense network that matched the input layout the firmware expected. I wasn't asking it to be right. I was asking it to finish. It did finish, in a build that also repaired the accelerator's cache setup, so I can't credit the smaller model with the recovery. It left me with a network that could return a confident answer and no evidence about how often that answer deserved the confidence.
 
 I wanted a small test that would fail in a useful place, before the first multiply, if the two ends disagreed about the input. I also wanted the test to have a very clear stopping point. Someone reading the results should be able to see exactly why a passing run still leaves the accuracy question open.
 
@@ -30,11 +30,11 @@ My second vector goes past both ends of the signed range. It also puts a small d
 
 ## The right length in the wrong order
 
-I gave the test a candidate layout with one step and four features. It has exactly the same number of elements as my intended input. The checker refuses it before doing any arithmetic. If I had compared only the size of the buffer, I could have spent the rest of the investigation trying to explain a difference in the network output.
+I gave the test a candidate layout with one step and four features. It has exactly the same number of elements as my intended input. The checker refuses it before doing any arithmetic. If I had compared only the size of the buffer, I could have spent the rest of the investigation trying to explain a difference in the network output. I had already met a less tidy version of this problem. I widened the input on the device, and the script that packaged the normalization values with the weights still used the old number of features. I corrected it and made the script stop when the two numbers disagree. I have no record of a mismatched package reaching a device.
 
 There is a more subtle failure when the shape stays exactly the same. I exchange the two features inside each step and leave their centers where they were. The encoder can run to completion. It produces four perfectly representable values. Comparing them with the original reference exposes the disagreement right where the feature order first matters.
 
-I also ask the checker to reject an unsigned input description and deliberately compare a good input against the wrong expected vector. I like that last test because it exercises the comparison itself. A test harness that accidentally compares an output buffer with itself can make a long sequence of experiments look wonderfully stable.
+I also ask the checker to reject an unsigned input description and deliberately compare a good input against the wrong expected vector. A test harness that accidentally compares an output buffer with itself can make a long sequence of experiments look wonderfully stable.
 
 There is a choice about how far to take these hand calculations. I would keep a small set around the boundaries where implementation choices are likely to differ. For larger windows I would switch to independently generated reference vectors and retain the information needed to reproduce them. I would include the feature order, units, timing convention and exact parameter set that went into each reference.
 

@@ -12,7 +12,7 @@ Suppose I take a signal that normally sits a little above zero and change the wa
 
 Now imagine that I learned the new center while preparing another set of weights. If I send just those weights to a device, it will gladly continue subtracting the old center. Somewhere between the sensor and the first multiply I have introduced a difference that looks perfectly ordinary in a memory dump. The network can even give me a plausible answer.
 
-That possibility changed what I wanted to put in a model download. I started with a practical attraction of updating weights over the air. When the generated computation stays compatible, I can leave a great deal of application code alone. I still like that property. The difficult part is deciding which other bytes have to travel with the weights for the computation to mean what I think it means.
+That possibility changed what I expected a model download to carry. I started with a practical attraction of updating weights over the air. When the generated computation stays compatible, I can leave a great deal of application code alone. I still like that property. The difficult part is deciding which other bytes have to travel with the weights for the computation to mean what I think it means.
 
 For the STM32N6 path I looked at, the interesting companions were the parameters used to normalize features and represent them at the integer input. Those values have a life on both sides of deployment. Someone preparing the model uses them to construct inputs. The application needs to reconstruct the same transformation from measurements long after the training environment has gone away.
 
@@ -48,11 +48,11 @@ There is a subtle testing opportunity here. I can build a candidate with a valid
 
 ## A version can lead or lag
 
-The detail that made me revisit the ending of the update was the timing of a version save. I could see a path that attempted to store a version before requesting a reset. I could also see that the caller proceeded without using the result of that save. The next component still had work to do. Those two facts leave room for discrepancies in both directions.
+The detail that made me revisit the ending of the update was the timing of a version save. At first nothing updated the saved version after a model download. The transfer passed its check, the device restarted and the version query still returned the old number. I fixed that by saving the new version before requesting the reset. Installing over USB skipped that code entirely, so I also added a command to set the number by hand. Followed in order, the steps still leave a gap. The caller proceeds without using the result of the save, and the next component still has work to do. The record can now run ahead of an installation as well as fall behind one.
 
 Take a device that saves the new number and then encounters a destination error during installation. An inventory query based on the saved number can report the offered release. An operator looking only at that query might close the job and stop offering the very update the device still needs. I put that sequence in the exercise by keeping the recorded group current and failing the destination check.
 
-Now give the installer a good destination and let the running application select the new pair. Suppose the earlier version save failed. An inventory service relying on that record could ask the device to repeat an installation that already worked. Repeating the transfer might even appear to fix the problem if the next save succeeds. It would make for a particularly confusing investigation of link reliability.
+Now give the installer a good destination and let the running application select the new pair. Suppose the version save failed, or never ran because the pair was installed over USB. An inventory service relying on that record could ask the device to repeat an installation that already worked. Repeating the transfer might even appear to fix the problem if the next save succeeds. It would make for a particularly confusing investigation of link reliability.
 
 My preferred report has separate spaces for the candidate, the installation result, the pair selected by the running application and the persistent record. The application has to derive its observation from what it actually loaded. Reading the same saved version through another interface gives me two copies of the same evidence. I also need to associate that report with the current attempt so an old response cannot satisfy a new request.
 

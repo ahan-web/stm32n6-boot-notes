@@ -2,7 +2,7 @@
 
 ## Context
 
-The STM32N6 application checks for an offer over Wi-Fi HaLow and compares versions locally. It prepares storage before requesting the payload. The server reloads its catalog for both operations. The receiver checks CRC32 over the input and records pending work before requesting reset. The second-stage bootloader (SSBL) handles installation. A historical success summary lacks a continuous trace tying a particular offer to the running version in this revision.
+The STM32N6 application checks for an offer over Wi-Fi HaLow and compares versions locally. An earlier revision compared them on the server. Moving the decision to the device kept the server simple with many devices. It prepares storage before requesting the payload. The server reloads its catalog for both operations, a change made so that a replaced build appears without a restart. The receiver checks CRC32 over the input and records pending work before requesting reset. The second-stage bootloader (SSBL) handles installation. A historical success summary lacks a continuous trace tying a particular offer to the running version in this revision.
 
 ### Requirements and specification
 
@@ -11,6 +11,7 @@ For one attempt, assume a stable offer, successful storage writes during recepti
 ## Decision Drivers
 
 - Delay the request until the receiver has prepared storage and paused conflicting work.
+- Yield the processor while waiting for that pause. The update task has the higher priority, so a busy wait can starve the work it is waiting for.
 - Assign evidence to the component that can observe it across a reset.
 - Separate a transfer integrity result from release identity and publisher authentication.
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-My early decision record describes a YMODEM proposal and the decision to use USB Device Firmware Upgrade (DFU) in a bare-metal second-stage bootloader (SSBL). My STM32N6 boot path handles pending work before the button window. A valid selection switches USB from a serial interface to DFU. A callback records work for the next boot and requests a reset. Separate programming operations install the loaders themselves.
+My early decision record describes a YMODEM proposal and the decision to use USB Device Firmware Upgrade (DFU) in a bare-metal second-stage bootloader (SSBL). A YMODEM receiver with packet checks and retries had been written. It was archived on the day DFU was chosen, before images could persist across a reset. No completed transfer was recorded, so speed and reliability play no part in this comparison. My STM32N6 boot path handles pending work before the button window. A valid selection switches USB from a serial interface to DFU. A callback records work for the next boot and requests a reset. Separate programming operations install the loaders themselves.
 
 ### Requirements and specification
 
@@ -18,7 +18,7 @@ The exercise begins with no older pending request. A working SSBL must accept an
 
 | Receiver | Availability | Host and diagnostics | Remaining installation work |
 | --- | --- | --- | --- |
-| Proposed YMODEM in SSBL | Works before App startup, requires a functioning loader | Reuses serial tooling, requires file mode and rules for suppressing log traffic | Implement session handling and define how a finished file becomes pending |
+| Archived YMODEM receiver in SSBL | Works before App startup, requires a functioning loader | Reuses serial tooling, requires file mode and rules for suppressing log traffic | Persist the image across reset, define how a finished file becomes pending and add a path for model data |
 | USB DFU in SSBL | Independent of App health, requires a working USB loader | A distinct interface can be selected, but the host must follow the mode change | Integrate storage callbacks and verify the later copy independently |
 | Receiver in the App | Can use existing App services, unavailable if startup fails | Can explain failures through normal diagnostics, depends on App compatibility | Can stage the same file, still needs an installer after reset |
 

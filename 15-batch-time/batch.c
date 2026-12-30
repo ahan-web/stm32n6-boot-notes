@@ -48,6 +48,8 @@ int main(void)
     errors += check("duplicate rows", stored == 4 && tx.pending == 2);
     errors += check("wrong batch", !acknowledge(&tx, 6, 2) && tx.pending == 2);
     errors += check("partial receipt", !acknowledge(&tx, 7, 1) && tx.pending == 2);
+    /* A receiver may report zero rows after a failed write. */
+    errors += check("empty receipt", !acknowledge(&tx, 7, 0) && tx.pending == 2);
     errors += check("matched receipt", acknowledge(&tx, 7, 2) && tx.pending == 0);
     errors += check("repeated receipt", !acknowledge(&tx, 7, 2));
     return errors != 0;

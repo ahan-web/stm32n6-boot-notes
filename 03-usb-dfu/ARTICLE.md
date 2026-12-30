@@ -12,7 +12,9 @@ I found a flag for YMODEM in the USB serial code. A transmit routine consults it
 
 What I wanted next was a place where the receiver actually took control. Who sets the flag, starts a session, accepts the file and tells the rest of the loader what arrived? The flag starts clear. I could follow the code that consults it, but I could not trace an active YMODEM exchange through the startup path I was reviewing.
 
-My decision record helped. It describes an earlier proposal involving YMODEM over a serial interface and an operating system in the second stage bootloader, or SSBL. It also records the decision to use USB Device Firmware Upgrade, usually shortened to DFU, in a bare metal loader. The old flag made sense as a clue to the proposal. For instructions on sending an application I needed to follow the selected path.
+My decision record helped. It describes an earlier proposal involving YMODEM over a serial interface and an operating system in the second stage bootloader, or SSBL. It also records the decision to use USB Device Firmware Upgrade, usually shortened to DFU, in a bare metal loader.
+
+YMODEM had got further than a proposal. I had written a receiver with packet checks, retries and error counters. It silenced log output while a file was in flight, which fits the flag I had found. The code could place an application in RAM and jump to it. Keeping that image across a reset was still unfinished, and so was a path for model data. I archived the branch and moved to DFU the same day. I have no record of a completed YMODEM transfer, so I can't compare the two on speed or reliability. For instructions on sending an application I needed to follow the selected path.
 
 I find it useful to look at this choice from the desk of the person holding the cable. Which program should already be running on the device? What visible change tells me it is listening for an image? If the host reports that it finished, what work could still fail after I put the cable down?
 
@@ -38,7 +40,7 @@ The button logic itself cares about an observed release and a qualified press. T
 
 I would separate the observations on the host as well. Did I lose the previous interface? Can I find the intended receiver? Can I start the transfer? Disappearance alone is weak evidence. Unplugging the cable could produce a very convincing disappearance. Finding the new interface gives me a reason to attempt a download, though the storage operations are still ahead.
 
-One other detail would matter if I were writing an operator guide. The wait described in the early decision record differs from the wait in the implementation. I would check the build used for the test before promising how long someone has to finish the host side. A design record is a useful place to find the choice and a risky place to maintain a live operating procedure.
+One other detail would matter if I were writing an operator guide. The wait described in the early decision record differs from the wait in the implementation. I had lengthened it while debugging so that a timeout reset couldn't pass for a failed transfer. I would check the build used for the test before promising how long someone has to finish the host side. A design record is a useful place to find the choice and a risky place to maintain a live operating procedure.
 
 ## What I give up by leaving the serial interface
 
@@ -52,9 +54,9 @@ The choice of USB interface also leaves the loader with very concrete work. It h
 
 ## A readback answers a narrower question
 
-An older debugging record gave me two useful pieces of evidence. It described an erase failure during a download. It also documented a successful comparison of bytes read back with the file sent from the host, followed by observations of the loader copying the application and reaching the jump. I would keep those as separate entries in a test plan.
+The host said it had failed to erase. My first trace on the device showed the address command and no erase command, so I wrote down that the erase had probably never been sent. A few days later the same kind of trace showed an erase arriving and succeeding. I had to go back and revise my note. The device code had changed in that period too, including a cache fix and a workaround for the host tool, so I can't say which difference mattered. With a second tool I erased, wrote and read back an identical file. The loader went on to copy the application and reach the jump. That gave me a working device path and left the first tool's failure unexplained.
 
-The erase failure belongs near the front. Seeing a USB device and starting a session can both go well before the first useful write fails. A test that ends at discovery would give the same answer for a working device and for this failure. I would want the storage result before declaring the receive path usable.
+In a test plan I would put the storage result near the front. USB discovery and the start of a session can both succeed even if the first useful write then fails. A test that ends at discovery would give the same answer for a working device and for this failure.
 
 The comparison is a stronger test of the bytes available at the location read back. It still leaves open what happens to them later. The application download invocation I reviewed sends the file and requests departure from the transfer path. I could not identify an automatic byte comparison in that invocation. I would only mark readback as performed for a run with evidence of the comparison itself.
 

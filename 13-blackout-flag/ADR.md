@@ -6,7 +6,7 @@ Samples carry values in arrival order. The sample store has two slots and reject
 
 ## Decision Drivers
 
-Sample order matters even while a notice is pending. A full sample buffer must leave the local notification path available. The notice consumer needs no edge count.
+Sample order matters even while a notice is pending. A full sample buffer must leave the local notification path available. The notice consumer needs no edge count. A rejected write must leave the storage of accepted entries alone, which a queue of pointers into a reused pool does not guarantee by itself.
 
 ## Considered Options
 

@@ -4,6 +4,8 @@
 
 The fictional display stores five bytes in order, a family tag G, layout 2, rows, columns and the low byte of their preceding sum. Dimensions must be positive and fit 48 cells. Any error must leave the entire default grid of three rows and four columns in RAM.
 
+In the settings record behind this exercise, adding one field raised the layout version and made the reader reject every earlier record. A save writes the complete active structure. Leaving rejected bytes in place therefore preserves them only until the next save.
+
 ## Decision Drivers
 
 A readable record may have incompatible units or impossible dimensions. Boot must remain deterministic with short input, and diagnosis must survive fallback.

@@ -48,7 +48,7 @@ One detail in the working design looks odd if I use XIP as shorthand for every m
 
 The loader reads the second-stage image through the window and copies it into RAM. The copy loop is already executing somewhere safe. Once it finishes, the loader requests that the mapping be disabled and sends reset commands to the flash through the indirect interface. The intention is to leave the device speaking a protocol the next loader can use. It then takes the new stack and entry point from the RAM image.
 
-The second stage sets up its own access to the NOR. There was a period when even reading the device identifier just after a cold start gave inconsistent answers. The recovery work included trying more conservative clock dividers and starting with a simpler serial protocol. A later boot record included a heartbeat from the application. I would keep that cold start problem separate from an erase that fails after the application has been running.
+The second stage sets up its own access to the NOR. In a separate setup, even reading the device identifier just after a cold start gave inconsistent answers for a while. The recovery work included more conservative clock dividers and a simpler serial protocol to begin with. A later boot record included a heartbeat from the application. I would keep that cold start problem separate from an erase that fails after the application has been running.
 
 The second stage can install a pending update, then read the application into RAM with an indirect transfer and branch through the application vectors. In the build outputs I reviewed, the link maps placed the vectors, instructions and read-only data of both stages and the application in internal RAM.
 

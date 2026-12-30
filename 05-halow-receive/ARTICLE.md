@@ -26,11 +26,17 @@ The historical bridge correction is useful evidence for that incident. It would 
 
 The source helped me place the next check. The connection task handles the access point and lease before moving to a separate step that opens TCP. I can therefore describe a run in which a lease is present and a socket is still missing. If I fold both observations into a single connected flag, I lose a useful starting point for the next investigation.
 
+One run showed me why the TCP step needs its own evidence. The server had already accepted the connection while the device was still waiting for an event that the modem only sends for incoming connections. Each retry left another socket open until a new one couldn't be created.
+
 ## Following the byte through the selected build
 
-I found more than one explanation of how the serial receive path was supposed to work. My earlier design used direct memory access, or DMA, alongside interrupt handling. The driver still contains code for that arrangement. I could spend a long time studying how it synchronizes positions and learn very little about the route selected in this version of my code.
+The path I kept came after several that didn't last. Polling often caught only the start of a reply. My first attempt at direct memory access, or DMA, never raised its interrupt, so I fell back to interrupt reception. That worked all the way to messages at the server. I returned to DMA anyway, because firmware downloads were coming to the same link and I hoped to take some load off the processor. This time the system hung. A handler was waiting for a timeout, and the tick that measured it couldn't advance until the handler returned. Once I removed that path, replies arrived with their endings missing.
 
-I checked the receive selection first. It disables DMA reception. In the corresponding initialization path the driver enables UART interrupt reception. I then followed the interrupt handler, which drains available input and passes each byte to a routine that puts it in a software ring. In that branch I could see the write position advance alongside the store.
+Letting an interrupt collect what DMA left behind got me back through DHCP, TCP and outgoing messages. I could have stopped there. Then I tried to download a complete firmware file, and it stalled at a different place on different runs. Two paths were taking bytes from one receiver, and a parser looking for lines could consume part of the binary payload.
+
+I went back to interrupts, and the first version failed too. A task was still reading the hardware directly, and printing every byte slowed it enough for the receiver to overrun. The version I kept has one rule. During normal reception, only the interrupt reads the receiver and the task reads only the ring. It can cost an interrupt for every byte. I took that over a faster path whose bytes I couldn't account for.
+
+The driver still contains code from those earlier arrangements, so I checked which one this build selects before reading further. It disables DMA reception. In the corresponding initialization path the driver enables UART interrupt reception. I then followed the interrupt handler, which drains available input and passes each byte to a routine that puts it in a software ring. In that branch I could see the write position advance alongside the store.
 
 The task has a different job. It takes captured bytes out of the ring and interprets them. During reception of an update it can read a line announcing a length, then switch to consuming that many raw bytes. I can follow those responsibilities without knowing the text of any actual modem command.
 
@@ -40,7 +46,7 @@ A configuration switch, an initialization branch and a handler that actually mov
 
 ## A cursor can get ahead of the data
 
-My migration notes describe an earlier overlap between interrupt reception and DMA handling. The reported write position advanced too far relative to the incoming data. I would be careful about translating that observation into a claim that the radio delivered a duplicate packet. A local counter can get ahead even when the sender emitted exactly what it intended.
+My migration notes also record how the overlap looked from the inside. The reported write position advanced too far relative to the incoming data. I would be careful about translating that observation into a claim that the radio delivered a duplicate packet. A local counter can get ahead even when the sender emitted exactly what it intended.
 
 Think of a producer that places a byte in a ring and advances its write position. Now let another path advance the same logical position for the same event. The consumer has been promised more data than the first producer supplied. Depending on the implementation it might encounter stale storage, an unexpected value or a gap. Those possibilities call for different evidence from a repeated transmission over the air.
 

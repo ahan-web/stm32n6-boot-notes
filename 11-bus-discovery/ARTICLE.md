@@ -32,7 +32,7 @@ One design I considered was to try every plausible combination until the control
 
 A silent candidate can consume a full response window for every operation and framing combination I try. Add retries and another pass through the list and the cost multiplies. If I want to estimate startup behavior, I need to follow the timeout actually passed to the receive operation. A constant with a promising name somewhere near the scan code is a poor basis for that estimate.
 
-I would also separate the cost of discovering the roster from the interval between later readings of one sensor. The latter depends on the other participants, their response behavior and the work the controller does between requests. A window containing a fixed number of samples can cover quite different amounts of time as the population changes.
+My first boot scan did less work than a normal poll. It read only the header of a reply, and it could miss a device that regular polling was able to read. I brought the two paths closer together. The probe now waits before the first request, retries and reads the complete response before it registers a device. I made those changes together, so I can't say which one mattered most. The price is easy to see. Every address with nobody behind it now takes longer to rule out.
 
 For a known installation I lean toward a narrow candidate list and a bounded set of supported request shapes. I can give a silent instrument another opportunity in a later pass while allowing the rest of the system to start. That choice needs an explicit answer for devices that become ready after the scan. A list frozen at startup can miss a late arrival for an entire session.
 
@@ -58,7 +58,7 @@ That limitation matters when choosing a retry policy. I would investigate how th
 
 Two physical instruments configured with the same identifier pose a related problem. A neat table indexed by slave number gives me a place to store a reading. It does very little to establish that a single physical instrument owns that number. I would keep installation checks and evidence of conflicting responses separate from the ordinary discovery result.
 
-There is also a semantic check after ownership. I can receive the right number of words from the intended sender and still apply the wrong engineering units. I would bind the decoding rule to the accepted request profile and compare a known input with the resulting value before handing it to a feature extractor. A clean frame makes that comparison possible.
+There is also a semantic check after ownership, and it caught me twice. The protocol document gave one scale for a register. A meter told me the device in front of me was using another, so I changed the conversion. Later the device firmware was updated and the scale changed again. Neither change would have shown up as a bad frame. I had to find every place that had learned the old scale, including a script that prepared training data. I would bind the decoding rule to the device profile it was checked against.
 
 ## What I carry into the next poll
 

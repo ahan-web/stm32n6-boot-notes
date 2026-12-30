@@ -62,7 +62,9 @@ The last trial takes away just the application witness. Everything the loader ne
 
 ## When a heartbeat disappears from the test
 
-An earlier debugging record from this work gave me a useful example of positive evidence. It described the application USB serial interface appearing again and included a heartbeat from application code. I can give those observations different jobs. Seeing the interface return tells me something about the host connection. Seeing the application produce its own message puts execution inside code I wanted to reach.
+Before I had any heartbeat to look at, the loader printed plausible vectors and the new application stayed silent. My first suspect was the copy. I put an older application through the same install, load and jump, and it ran. That moved my attention from the loader to the new image. A change to its link layout produced the first sign of life. I also had to sort out interrupt handlers that competed for the same names. Near the end I almost called a working run a failure because the serial port had come back under a different number.
+
+The debugging record from the end of that work gave me a useful example of positive evidence. It described the application USB serial interface appearing again and included a heartbeat from application code. I can give those observations different jobs. Seeing the interface return tells me something about the host connection. Seeing the application produce its own message puts execution inside code I wanted to reach.
 
 Then I checked the switch that controls heartbeat logging in the application source. It was off. If I copied the earlier acceptance procedure verbatim, I could wait for a message the build had no intention of sending. That discovery made the unknown result in the little program considerably more useful to me.
 

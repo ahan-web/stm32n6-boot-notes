@@ -6,7 +6,7 @@ A reader receives the preceding session number, an independent reset indication 
 
 ## Decision Drivers
 
-Old records and interrupted writes can outlive the execution they describe. Operators need a useful last observation without assigning a cause to a worker outside the required set.
+Old records and interrupted writes can outlive the execution they describe. With a single record, a milestone that never appeared is evidence only if the order of writes is known. Operators need a useful last observation without assigning a cause to a worker outside the required set.
 
 ## Considered Options
 

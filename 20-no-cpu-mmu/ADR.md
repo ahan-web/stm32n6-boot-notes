@@ -16,6 +16,7 @@ Keep the header out of the payload. Verify the destination range, every generate
 | --- | --- | --- |
 | Keep constants in mapped NOR | Retain the existing generated pool | Saves a copy and PSRAM. Every job needs the NOR window, complicating writes. |
 | Regenerate for fixed PSRAM | Select PSRAM as the constant pool and copy the payload to its base | Costs startup work and reserved space. Firmware and network builds must agree on the layout. |
+| Remap addresses in the runtime | Redirect flash addresses as they pass through a translation macro | Leaves generated files alone. Covers only references that use the macro, so direct base addresses still need a patch. |
 | Bind a pool at runtime | Supply a base to a runtime that supports relative placement | Allows later placement changes. Requires compatible generated output and validation of offsets, alignment and lifetime at each binding. |
 
 ## Decision and rationale

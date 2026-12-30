@@ -24,7 +24,7 @@ I chose tiny values so the arithmetic fits in my head. The local reference is ei
 
 Stamping both rows with the time of transmission would be much easier. I could look at the clock once as I prepare a packet and save myself some per sample bookkeeping. I would also have erased the spacing that someone studying the signal may care about most. A busy communication thread could then appear to change the behavior of a sensor.
 
-The time path I reviewed held back transmission until synchronization was available. I like that as an explicit point at which the sender decides it has a basis for a UTC value. It still leaves a policy question for samples collected before the first usable reference. I have to decide whether the clock history lets me map them backwards or whether to keep them outside the synchronized stream.
+My first design left the clock on the server. The device sent local ticks, and the server worked backwards from the moment a batch arrived. It kept the device simple and treated the trip as if it took no time. I moved the conversion to the device, so that each sample carries its own time before it leaves. The device asks for a new reference after every reconnection and holds back batches until it has one. Samples collected before that point can still be mapped, provided the counter hasn't restarted or wrapped.
 
 My example takes the conservative shortcut of declining an earlier tick. I limited it to one short session without wraparound. A real counter can wrap, restart or change its relationship to elapsed time. Treating every numerically smaller tick as an older observation would be a poor general rule. I would want the session and the range of valid differences to be part of the mapping.
 
@@ -36,13 +36,15 @@ This is a thought experiment, but it affects how I would design the receiver. If
 
 I would consider freezing the representation of a pending batch through its retries. That makes it much easier to explain why two attempts should be equivalent. It costs memory or requires a way to reproduce the original mapping. I would still give the batch an identity independent of its timestamps, especially if a later correction to stored time is a legitimate operation.
 
-On the receiving side I would keep the UTC interpretation clear and make local time a deliberate conversion for storage or display. If I put a row into a file grouped by a local calendar day, the day boundary belongs to that convention. Someone comparing a UTC trace with the file needs to know which convention was used before concluding that a row is missing.
+On the receiving side I would keep the UTC interpretation clear and make local time a deliberate conversion for storage or display. If I put a row into a file grouped by a local calendar day, the day boundary belongs to that convention. I once found a file whose times looked hours out. The strings were UTC and carried no offset, and I was reading them as local time. I changed the stored value to local time with an explicit offset and kept the old column name for compatibility.
 
 ## What did the acknowledgement acknowledge?
 
 The sender I examined could keep a count of observations waiting for an application response and consume that count when it recognized the acknowledgement type. That is a useful starting point for asking what the two ends believe happened. I would look for independent evidence before assuming that the sender had compared its count with the number of rows actually committed by the receiver.
 
-In my own exercise I made a stronger rule. A receipt has to name the outstanding batch and agree with the pending count. A receipt for a different batch leaves the sender alone. A partial count also leaves it alone. Once a matching receipt has released the batch, another copy of the same receipt cannot release it again.
+A count helps only if somebody reads it. Imagine a receiver that answers with a count of zero when it can't open its file, and a sender that releases its batch on any reply of the right type. Each choice looks harmless in its own source file. Together they let a failed write clear the only remaining copy.
+
+In my own exercise I made a stronger rule. A receipt has to name the outstanding batch and agree with the pending count. A receipt for a different batch leaves the sender alone. So does a partial count or a count of zero. Once a matching receipt has released the batch, another copy of the same receipt cannot release it again.
 
 This works neatly with one outstanding batch. It gets more complicated if several can be in flight or if identifiers can be reused across restarts. I would need a definition of how long an old receipt can remain relevant and a way to keep it from matching a new use of the same number. An identifier is only as useful as its lifetime.
 

@@ -30,6 +30,8 @@ The second request is the interesting one. It tells the server to begin deliveri
 
 The preparation routine asks the inference workload to pause. If that preparation fails, the routine can return before the transfer begins. It also prepares the download area by erasing ahead of reception. The task checks for trouble with the connection before it asks the server to start streaming.
 
+That pause had a problem of its own. The update task has a higher priority than inference, and it kept the processor busy while it waited for inference to finish. Inference couldn't finish without that processor. My earlier notes listed a longer timeout as one possible fix. It would only have extended the same standoff, so I made the task sleep between checks. I have no log comparing the wait before and after. Around that time inference also stopped for a different reason, and no change to this wait would have helped with that.
+
 Suppose the server began sending as soon as it returned the description of a new release. The receiver could be busy preparing storage just as the incoming data began to accumulate. I would have to account for where those bytes could wait and how much could arrive before the application was ready to process them. A separate request lets the receiver postpone that particular problem.
 
 There is still a period when the connection can disappear. An offer may have arrived, local preparation may have succeeded and the request itself may fail. I would like a test report to preserve all three observations. Otherwise the person looking at an empty download area may start investigating the receive loop even though the server never got a request to send the file.
@@ -38,7 +40,7 @@ I also noticed that estimates for preparation and transfer appear in the support
 
 ## A moving offer
 
-On the server I found a detail that complicated my plan to remember the expected release. The server reloads its catalog when handling the inquiry. It reads the catalog again when handling the download request. The request handler resolves the file for the selected target using that later information.
+The server complicated my plan to remember the expected release, and I had added the complication myself. It used to read its catalog once per connection. I moved the read into each request so that a replaced build would show up without a restart. Testing got easier. The request handler now resolves the file for the selected target from a catalog read that happens after the offer.
 
 Consider a publishing change between those reads. The device has already taken a length and an expected checksum from the earlier description. It may even have prepared storage on that basis. If the selected file changes, the sender and receiver could each be following a perfectly sensible description of a different file.
 

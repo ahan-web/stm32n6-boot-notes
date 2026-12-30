@@ -14,7 +14,7 @@ Consider a sensor that produces a measurement on every successful poll. A rule c
 
 There is also a period when that second number has no value at all. The application has started, measurements are coming in and the first window is still filling. I can initialize a number in memory very easily. Giving that number the meaning of an actual inference would be a much more consequential decision.
 
-In the STM32N6 inference path I reviewed, the application could use rules before the first usable neural output. Once a result became available, it could carry that result forward between evaluations and combine it with the current rule information. I wanted to see the exact point where those two modes meet, particularly with several sensors sharing a processing thread.
+An earlier STM32N6 build could finish an inference. After I changed the tools and moved the weights, the first inference stopped coming back and samples piled up behind it. I was also only starting to collect the measurements I wanted for training. So I switched inference off and finished a complete path from sample to decision using rules alone. When inference came back, it had to join an application that already gave an answer for every sample. I kept the rules, and that left me with a question I still find useful, particularly with several sensors sharing a processing thread. At exactly which sample does the neural result begin to count?
 
 ## Count in the right stream
 
@@ -52,7 +52,7 @@ Another option is to publish combined results only at window boundaries. That gi
 
 ## What a sample count leaves out
 
-The easiest way to describe a window in code is often its number of samples. Translating that number into seconds requires knowing how those samples arrive. If a controller polls several devices, the time between two successful readings of one device can change when another starts timing out. A regular schedule at the processing thread can hide an irregular schedule at the sensor.
+I chose the length of my window as a number of samples, using an estimate of how quickly the controller could get around the bus. The polling interval I measured was much longer than that estimate. The window still held the same number of samples, and it now covered far more time than I had pictured. The wait for the first result grew with it. So did the gap between evaluations and every other delay I had expressed as a count. Nothing in the code looked wrong. The interval can also move while the system runs, because one device that starts timing out delays the next reading of the others. A regular schedule at the processing thread can hide an irregular schedule at the sensor.
 
 I would keep capture times through the queue and look at the spacing inside the window. A long gap in the middle may deserve a different response from a delay after the final sample. In the first case the window itself may violate the conditions under which the model was prepared. In the second case the window may be internally consistent and simply old by the time I use it.
 

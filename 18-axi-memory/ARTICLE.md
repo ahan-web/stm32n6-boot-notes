@@ -68,7 +68,7 @@ https://www.st.com/resource/en/reference_manual/rm0486-stm32n647657xx-armbased-3
 
 ## The collision I look for before changing the loop
 
-Imagine I start preparing the next input as soon as the accelerator has read the current one. I need a way to know when that last read happened. Even if I can establish it, the compiler may have reused the same storage for an intermediate result later in the job. The input's lifetime and the lifetime of the allocation I want to borrow are different questions.
+Imagine I start preparing the next input as soon as the accelerator has read the current one. I need a way to know when that last read happened, and the compiler may already have plans for the space. In one network I generated, the output buffer sat inside the range that held the input. That is a reasonable way to reuse memory once the input is finished. It also limits what the code around the job may do. Filling the output with a marker before a run is a handy way to see whether the accelerator wrote anything. With the output placed after the input, the marker leaves the input alone. With a layout like this one it would land on part of the input just before the job starts. The input's lifetime and the lifetime of the allocation around it are different questions, and I have to ask both again whenever the network is regenerated.
 
 A small drawing helps. I mark the time the CPU first writes a sample and extend the line to the point where the runtime promises the range is available again. Underneath I draw the next batch starting as early as the application permits. If the lines overlap, I need two independent ranges or a later start. Moving the second line to another bank only helps if the compiler and the linker both leave it available.
 

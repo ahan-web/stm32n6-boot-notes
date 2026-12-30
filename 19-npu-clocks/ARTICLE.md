@@ -10,7 +10,7 @@
 
 On my own dev kit, one of the more useful signs of trouble came from a queue upstream of inference. It was filling up. Work was still arriving, but the task responsible for taking it off the queue had stopped coming back for more.
 
-By then the first inference had reached a wait for completion. The CPU had already read back the beginning of the weights in external PSRAM. The expected interrupt had failed to arrive. Eventually a watchdog reset brought the system back to the beginning of the same sequence.
+By then the first inference had reached a wait for completion. The CPU had already read back the beginning of the weights in external PSRAM. The expected interrupt had failed to arrive. Eventually the system reset and arrived at the same wait again.
 
 The runtime used the name WFE for the wait. On an Arm processor those letters usually send me looking for a Wait For Event instruction. ST also has a very specific warning about asynchronous inference on the STM32N6. If the core enters a low-power state and a clock needed by the accelerator is gated, the job may never produce the event that software is waiting for.
 
@@ -58,7 +58,7 @@ https://www.st.com/resource/en/reference_manual/rm0486-stm32n647657xx-armbased-3
 
 ## What changed on the system that recovered
 
-Going back to the failure, I found a much earlier opportunity for the external read to get into trouble. The network expected cacheable weights in PSRAM. The cache initialization path had reached a hook whose default implementation did no work. The setup for the accelerator cache and its RAM was missing before the first job.
+When I first looked at the failure, I suspected the tools. The generator, its runtime and the location of the weights had all changed together, and a mismatch between versions looked like the best explanation. I started with what I could check and narrowed it down. PSRAM held data at the start of the weights. The vector table in the linked image pointed to the runtime's interrupt handler. I found a typo in the startup file too, but the table already held the runtime's own handler, so I ruled the typo out. Next I looked at the route between the accelerator and the weights. The network expected cacheable weights in PSRAM. The cache initialization path had reached a hook whose default implementation did no work. The setup for the accelerator cache and its RAM was missing before the first job.
 
 The correction enabled the memory clock for the cache RAM, supplied the controller clock, set up its Sleep behavior and reset the controller before use. The external interface setup also had to account for a path that cleanup could disable between uses. A first launch and a launch after tearing down that interface exercise different parts of the code.
 

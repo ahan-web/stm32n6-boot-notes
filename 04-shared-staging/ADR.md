@@ -24,12 +24,12 @@ Assume one writer at a time. Each receiver supplies a completed record before in
 
 ## Decision and rationale
 
-Use a shared candidate and route on validated content. The transport only identifies the test case. With serialized producers there is no useful ordering decision to justify another inbox. Checking the intent too catches a recognized but surprising header before it can redirect a write. A mismatch leaves the candidate pending for diagnosis.
+Use a shared candidate and route on validated content. An early design routed on a type field saved by the receiver. The content already carries that fact, so the field had to be maintained twice and could be left unset. The transport only identifies the test case. With serialized producers there is no useful ordering decision to justify another inbox. Checking the intent too catches a recognized but surprising header before it can redirect a write. A mismatch leaves the candidate pending for diagnosis.
 
 ## Consequences
 
 **Gains.** Identical inputs reach identical decisions over both routes. Inspecting the two destinations distinguishes a rejected candidate from an incomplete replacement.
 
-**Costs.** A pending failure occupies the slot. A permanent rejection needs an explicit discard or replacement policy outside this example. A retained flag supplies no guarantee of rollback or recovery after power loss.
+**Costs.** A pending failure occupies the slot. A permanent rejection needs an explicit discard or replacement policy outside this example. An archived early implementation cleared the flag whatever the outcome, which avoids repeating a failing installation and discards the reason to try again. A retained flag supplies no guarantee of rollback or recovery after power loss. Two matching labels can also be wrong together, as with a loader image packaged under an application header.
 
 **Revisit when** downloads must overlap, receivers cannot agree on completion, or the previous image must remain bootable through replacement. That last requirement needs a different storage and activation design.

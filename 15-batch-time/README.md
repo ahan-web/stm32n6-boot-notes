@@ -29,6 +29,7 @@ two capture times -> pass
 duplicate rows -> pass
 wrong batch -> pass
 partial receipt -> pass
+empty receipt -> pass
 matched receipt -> pass
 repeated receipt -> pass
 ```

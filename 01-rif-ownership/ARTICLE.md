@@ -16,7 +16,7 @@ Two details ruled that out for the startup path I reviewed. A disabled build swi
 
 In the second-stage bootloader, or SSBL, startup called the isolation setup just after setting up the clocks. The function body configured bus masters and peripheral targets before the drivers that depended on them ran. Here I could point to both a caller and the operations it requested.
 
-The source history helped explain why the earlier decision still sounded plausible. At one point both loaders configured some of the same resources. A later change disabled the FSBL module and removed its call while keeping the SSBL setup. That sequence tells me how the code reached its current form. It doesn't establish every reason for the change or what a running device retained.
+The source history helped explain why the earlier decision still sounded plausible. For a while both loaders configured some of the same resources. The list had outgrown the peripherals I named first, because an external memory interface also needed access to its clocks, pins and PHY. I had already written down that one boot stage should own the setup. The next day I was still adding the same entries to both loaders. Later that day I disabled the FSBL module, removed its call and kept the SSBL setup. That sequence tells me how the code reached its current form. It doesn't establish every reason for the change or what a running device retained.
 
 ## How far can boot get without the transfer?
 
