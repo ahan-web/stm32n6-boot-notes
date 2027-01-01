@@ -1,6 +1,18 @@
 # STM32N6 Embedded AI System Architecture
 
-What happens when the processor fetches instructions, a driver saves a setting and the NPU reads weights through the same external flash controller? That question connects these 20 articles on boot, updates, sensor data and inference.
+**The download finished. Which weights and preprocessing settings did the next boot use?** The [07 host example](07-model-bundle/README.md) shows how three problems can still surface after transfer.
+
+| Evidence in [pair.c](07-model-bundle/pair.c) | Result |
+| --- | --- |
+| The saved version advanced, but the destination check failed | `apply failed` |
+| The copy passed, but startup reported the old pair | `unconfirmed` |
+| Startup reported the new pair, but the version save failed | `record stale` |
+
+The [recovery replay](cases/update-recovery/README.md) keeps the previous pair available and switches only after both parts pass verification. All **40 interruption cases across 8 synthetic paths** ended in the same stored state as their uninterrupted controls on a host. [State transitions](cases/update-recovery/spec.md) · [C11 source](cases/update-recovery/replay.c) · [Tests](cases/update-recovery/tests/test_replay.c)
+
+Follow the evidence from [07 · active pair](07-model-bundle/README.md) to [08 · job completion](08-psram-completion/README.md) and [14 · surviving checkpoints](14-watchdog-checkpoint/README.md). Each exercise answers a separate question.
+
+What happens when the processor fetches instructions, a driver saves a setting and the NPU reads weights through the same external flash controller? That question connects these 20 articles on boot, updates, sensor data and inference. The cover shows the shared controller. [Article 17](17-xip-load-and-run/ARTICLE.md) explains the later move to PSRAM on a separate interface and its cost in memory and startup work.
 
 [Series overview in English](00-overview/ARTICLE.md) · [한국어 시리즈 개요](00-overview/ARTICLE.ko.md) · [Overview cover](00-overview/cover.png) · [Overview ADR on shared flash handoffs](00-overview/ADR.md)
 
